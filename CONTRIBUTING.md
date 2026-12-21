@@ -1,4 +1,4 @@
-# 回响的 Git 协作规则
+# 回响的开发与 Git 协作规则
 
 **所有改动都要先提 Pull Request（PR）。只有仓库所有者 [@CrazyDave0522](https://github.com/CrazyDave0522) 能确认并合并到 `main`。** 这条规则同样适用于所有者自己的改动、文档更新和紧急修复。
 
@@ -29,9 +29,38 @@ git fetch upstream main
 git switch --no-track -c docs/update-readme upstream/main
 ```
 
-### 2. 检查、提交并推送
+### 2. 用 OpenSpec 规划变更
 
-只暂存本次改动涉及的文件。检查差异，确认没有混入密钥、账号数据或无关文件。代码改动运行相关测试，文档改动检查内容、链接和命令示例。
+项目开发统一使用 [OpenSpec 的 `spec-driven` 流程](openspec/config.yaml)，包括新功能、修复和重构。在仓库根目录运行以下命令，先看[进行中的变更](openspec/changes/)和[现行规格](openspec/specs/)。
+
+```bash
+openspec list --json
+openspec list --specs
+```
+
+如果已有变更覆盖本次需求，继续使用它。否则用 `openspec new change <name>` 创建变更，再用 `openspec instructions proposal --change <name>` 查看提案模板和项目要求。将文中的 `<name>` 换成实际变更名，例如 `add-account-report`。
+
+在 `openspec/changes/<name>/` 中准备以下内容，动手实现前先核对范围和验收条件。
+
+| 文件 | 需要回答的问题 |
+| --- | --- |
+| `proposal.md` | 要解决什么问题？本次做什么、哪些留到以后？ |
+| `specs/<capability>/spec.md` | 哪些行为会变化？用什么场景验收？ |
+| `design.md` | 有哪些需要说明的技术决策和取舍？按需编写。 |
+| `tasks.md` | 分几步实施？每步怎样验证？ |
+
+纯文档、工具配置或不改变外部行为的重构也按同一流程跟踪。确定没有规格变化时，在变更的 `.openspec.yaml` 中设置 `skip_specs: true`，并在提案里说明原因。这只跳过规格差异文件，仍需提案、任务和验证记录。
+
+### 3. 实施、验证和归档
+
+1. 用 `openspec status --change <name>` 查看计划。按 `tasks.md` 逐项实施，验证通过后勾选。需求有变化时先更新提案、相关规格和任务。
+2. 对照验收场景运行相关测试或人工检查，用 `openspec validate <name> --type change --strict` 校验变更文档。两类结果都写入 PR。
+3. 严格校验通过后，用 `openspec list --json` 确认已完成的任务数与总数一致。尚未完成的变更保留在原目录。完成后在工作分支上用 `openspec archive <name>` 或 OpenSpec 归档技能同步受影响的规格，并将变更移至[归档目录](openspec/changes/archive/)。
+4. 运行 `openspec validate --all --strict` 检查现行规格和进行中的变更，用 `openspec validate --archived --strict` 检查归档任务。核对规格与实现一致后，将实现、规格更新和归档记录一同提交。归档不会合并 Git 分支。
+
+### 4. 检查、提交并推送
+
+只暂存本次改动涉及的文件。检查差异，确认没有混入密钥、账号数据或无关文件。以下示例只展示如何提交 README，实际开发时还要暂存相关代码和 OpenSpec 文件。
 
 ```bash
 git add -- README.md
@@ -41,13 +70,13 @@ git commit -m "docs: 补充 README 中的参与开发说明"
 git push -u origin HEAD
 ```
 
-### 3. 发起 PR 并处理反馈
+### 5. 发起 PR 并处理反馈
 
-在 GitHub 上选择 `CrazyDave0522/echo-loop` 的 `main` 作为目标分支，核对来源分支和 **Files changed**。按 [PR 模板](.github/pull_request_template.md) 写清改动目的、验证结果和需要所有者关注的地方。
+在 GitHub 上选择 `CrazyDave0522/echo-loop` 的 `main` 作为目标分支，核对来源分支和 **Files changed**。按 [PR 模板](.github/pull_request_template.md) 写清改动目的、OpenSpec 变更名及路径、验证结果和需要所有者关注的地方。
 
 收到修改意见后，在原分支继续提交并推送，原 PR 会随之更新。遇到冲突时，在工作分支解决冲突并重新验证，再请所有者查看最新差异。
 
-### 4. 由所有者确认并合并
+### 6. 由所有者确认并合并
 
 所有者检查最终差异和验证结果，决定是否合并。尚未确认时，保持 PR 开放。合并后可以删除已合并的工作分支，下次开发再从最新的 `main` 创建分支。
 
