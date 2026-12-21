@@ -8,6 +8,18 @@
 - 任何人都可以参与评审。其他人的 `Approve` 不授予合并权限。所有者看过最新改动后，点击合并即完成最终确认。
 - 自动化工具和 AI 助手提交 PR 后应停下来等待。即使使用所有者的账号，也必须得到所有者明确授权才能代为合并指定 PR。确认后如有新提交，需重新确认。
 
+## 与 AI 协作
+
+一次讨论聚焦一个结果。给出目标、相关材料、不可改变的约束和验收条件，明确哪些决定可以自行处理、工作停在哪一步。项目通用规则已放在 [AGENTS.md](AGENTS.md)，无需反复粘贴。
+
+| 当前意图 | 可以这样说 |
+| --- | --- |
+| 探索 | “比较两种方案，用同一个例子说明各自的代价，指出可能不成立的假设。先不改文件。” |
+| 确认 | “整理已经确认的结论、仍需证据的问题和需要我决定的取舍。只出提案，不实施。” |
+| 执行 | “按已确认的范围修订。保留尚未决定的选项，核对受影响的例子，验证后提 PR 等我确认。” |
+
+每项产品规则在对应专题详细说明。总览保留读者需要的摘要和入口。规则变化时复核相关页面和进行中的变更，只改受影响的说法或验收条件。不要把讨论稿直接当作现行规格。审查语义时可直接说“检查文档一致性”，技能维护者可按[回归用例](tests/skills/docs-consistency/README.md)复测。
+
 ## 从分支到合并
 
 ### 1. 从最新的主分支开始
@@ -35,7 +47,9 @@ git switch --no-track -c docs/update-readme upstream/main
 
 新功能、重要行为或接口变更、跨模块重构、需要分步设计或验收的工作使用 [OpenSpec 的 `spec-driven` 流程](openspec/config.yaml)。权限、数据迁移等高风险改动即使只有一行也要走该流程。已纳入进行中变更的任务沿用原计划。
 
-使用 OpenSpec 时，在仓库根目录运行以下命令，先看[进行中的变更](openspec/changes/)和[现行规格](openspec/specs/)。
+需要 OpenSpec 时，先运行 `openspec --version`。本项目验证过 2.4.1，尚未安装可在项目的 Node.js 环境中运行 `npm install -g @fission-ai/openspec@2.4.1`，详见[官方安装说明](https://github.com/Fission-AI/OpenSpec/blob/main/docs/installation.md)。CLI 独立安装，无需重新初始化仓库。
+
+在仓库根目录运行以下命令，先看[进行中的变更](openspec/changes/)和[现行规格](openspec/specs/)，再通读相关内容。
 
 ```bash
 openspec list --json
@@ -48,10 +62,12 @@ openspec list --specs
 
 | 文件                         | 需要回答的问题                             |
 | ---------------------------- | ------------------------------------------ |
-| `proposal.md`                | 要解决什么问题？本次做什么、哪些留到以后？ |
+| `proposal.md`                | 为什么改？范围、影响和明确排除的内容有哪些？ |
 | `specs/<capability>/spec.md` | 哪些行为会变化？用什么场景验收？           |
 | `design.md`                  | 有哪些需要说明的技术决策和取舍？按需编写。 |
-| `tasks.md`                   | 分几步实施？每步怎样验证？                 |
+| `tasks.md`                   | 哪些工作可以独立完成？每个复选框写明怎样验证。 |
+
+遵循[官方默认流程](https://github.com/Fission-AI/OpenSpec/blob/main/docs-lab/reference/schemas/spec-driven/index.md)。提案用简短场景说明本次如何验收，任务引用相关细节即可。涉及产品行为变化时，规格差异仍要完整写出要求和场景。归档会多一层目录，变更内的文件互相引用可用相对路径，指向其他目录时可用 [GitHub 支持的仓库根路径](https://docs.github.com/zh/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links)，例如 `/docs/product/README.md`。
 
 已采用 OpenSpec 且确定没有规格变化时，在变更的 `.openspec.yaml` 中设置 `skip_specs: true`，并在提案里说明原因。这只跳过规格差异文件，仍需提案、任务和验证记录。
 
