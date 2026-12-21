@@ -2,6 +2,13 @@
 
 处理仓库改动前先阅读 [开发与 Git 协作规则](CONTRIBUTING.md) 和 [OpenSpec 配置](openspec/config.yaml)。
 
+## AI 交付前必查
+
+- AI 每次完成仓库改动后，必须在根目录运行 `npm run check`，即使只改文档、配置或本轮不提交也一样。每次 `git commit` 或报告完成前，确认本轮检查覆盖最终版本。检查后若又改动文件（包括 OpenSpec 归档），必须重新运行。
+- 统一命令依次执行 ESLint、TypeScript 类型检查、CSpell 英文拼写检查、全量 Vitest 和 Next.js 生产构建。五项都要通过，局部测试或人工检查不能替代。仍须完成本次需求的场景验收和 OpenSpec 校验。
+- 对照本次差异逐项校对中文错别字和术语，运行 `git diff --check`，暂存后再运行 `git diff --cached --check`。修改拼写词典前先确认是有效的项目用词。
+- 任一步失败，修复后重跑完整检查。未通过或无法执行时不得提交或宣称完成，说明失败原因和未验证项。交付说明和 PR 都要记录实际检查结果。
+
 ## OpenSpec
 
 - 所有开发任务统一走 OpenSpec。先在仓库根目录运行 `openspec list --json` 和 `openspec list --specs`，阅读相关规格并复用对应的进行中变更。

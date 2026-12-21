@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "language": "en",
+  "useGitignore": true,
+  "files": [
+    "**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,css,html,md,mdx,json,jsonc,yaml,yml,sql,txt}"
+  ],
+  "ignorePaths": ["**/package-lock.json"],
+  "words": ["openspec", "shadcn"]
+}

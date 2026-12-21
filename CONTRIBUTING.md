@@ -60,9 +60,13 @@ openspec list --specs
 
 ### 4. 检查、提交并推送
 
+AI 助手须遵守 [AI 交付前必查](AGENTS.md#ai-交付前必查)。在归档等修改完成后，对最终版本运行 `npm run check`，并校对改动中的中文和术语。即使本轮不提交，也要在交付前完成。失败时先修复再完整重跑。第 3 步的场景验收和 OpenSpec 校验仍需单独完成。
+
 只暂存本次改动涉及的文件。检查差异，确认没有混入密钥、账号数据或无关文件。以下示例只展示如何提交 README，实际开发时还要暂存相关代码和 OpenSpec 文件。
 
 ```bash
+npm run check
+git diff --check
 git add -- README.md
 git diff --cached
 git diff --cached --check

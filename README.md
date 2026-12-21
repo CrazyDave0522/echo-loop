@@ -49,14 +49,21 @@ npm run dev
 
 打开终端提示的本地地址（默认 `http://localhost:3000`），即可看到回响的起始页。页面入口为 [src/app/page.tsx](src/app/page.tsx)，根布局为 [src/app/layout.tsx](src/app/layout.tsx)。
 
-运行 `npm run lint` 检查代码，运行 `npm run typecheck` 生成路由类型并用 TypeScript 7 检查类型。项目采用 [Next.js 的兼容方案](https://nextjs.org/docs/app/api-reference/config/eslint#with-typescript-7)，`tsc` 来自 `@typescript/native` 别名。ESLint 依赖 TypeScript 6 的接口，当前 `next build` 的内置检查也会从 `typescript` 别名调用 `tsc6`，所以提交前请单独运行类型检查。
+### 交付前检查
 
-要在本地验证生产版本，先停止开发服务，再执行以下命令。
+在仓库根目录运行 `npm run check`。它依次执行以下五步，遇到失败会停止并返回非零退出码。AI 修改仓库后必须遵守[交付前检查规则](AGENTS.md#ai-交付前必查)。
 
-```bash
-npm run build
-npm start
-```
+| 命令 | 检查内容 |
+| --- | --- |
+| `npm run lint` | ESLint 检查代码语法、React Hooks 和 Next.js 规则 |
+| `npm run typecheck` | 生成路由类型，使用 TypeScript 7 检查类型 |
+| `npm run spellcheck` | CSpell 检查源码、测试、配置和文档中的英文拼写 |
+| `npm test` | 运行全量 Vitest 测试 |
+| `npm run build` | 验证 Next.js 生产构建 |
+
+中文错别字和术语需另行校对。仅将核实过的专有名词加入 [CSpell 配置](cspell.json) 的 `words` 列表。项目采用 [Next.js 的兼容方案](https://nextjs.org/docs/app/api-reference/config/eslint#with-typescript-7)，`tsc` 来自 `@typescript/native` 别名，ESLint 和当前构建内置检查仍依赖 TypeScript 6，因此保留独立的类型检查。
+
+完整检查通过后，停止本地开发服务，运行 `npm start` 即可查看生产版本。也可以单独运行 `npm run build` 生成生产构建。
 
 ### 按需添加界面组件
 
