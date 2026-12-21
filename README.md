@@ -4,7 +4,7 @@
 
 回响是一个规划中的 AI 内容运营决策工具，面向同时运营多个抖音和小红书账号的人。它结合账号定位和每条帖子或视频的表现，串联账号体检、选题、发布前评估、发布后监测与复盘，帮助运营者决定下一条内容做什么。
 
-回响使用 TypeScript、React 和 Next.js（App Router）开发，计划部署到 Vercel，数据库选用 Supabase。
+回响使用 TypeScript、React 和 Next.js（App Router）开发，界面采用 shadcn/ui 和 Tailwind CSS。计划部署到 Vercel，数据库选用 Supabase。
 
 首版为两位开发同事预建用户，各自使用邮箱和密码登录，暂不开放注册。每位用户都能在个人面板查看自己接入的全部账号及其表现，其他用户的数据不可见。网页关闭后，后台继续记录变化，用户下次打开时再查看。
 
@@ -38,7 +38,9 @@
 
 ## 本地开发
 
-推荐使用 Node.js 24 和 npm。在仓库根目录执行以下命令，无需配置 Supabase 或其他服务凭据。
+项目使用 Node.js 26.x。本地验证版本为 [Node.js 26.15.1](.nvmrc) 和 [npm 12.2.3](package.json)。使用 nvm 时，首次在仓库根目录运行 `nvm install`，以后用 `nvm use` 切换。若 npm 版本不同，可在这个 nvm 环境里执行 `npm install -g npm@12.2.3`。
+
+在仓库根目录安装依赖并启动开发服务，无需配置 Supabase 或其他服务凭据。
 
 ```bash
 npm ci
@@ -47,12 +49,18 @@ npm run dev
 
 打开终端提示的本地地址（默认 `http://localhost:3000`），即可看到回响的起始页。页面入口为 [src/app/page.tsx](src/app/page.tsx)，根布局为 [src/app/layout.tsx](src/app/layout.tsx)。
 
-可单独运行 `npm run lint` 检查代码，运行 `npm run typecheck` 生成路由类型并检查 TypeScript。要在本地验证生产版本，先停止开发服务，再执行以下命令。
+运行 `npm run lint` 检查代码，运行 `npm run typecheck` 生成路由类型并用 TypeScript 7 检查类型。依照 [Next.js 的兼容方案](https://nextjs.org/docs/app/api-reference/config/eslint#with-typescript-7)，`tsc` 来自 `@typescript/native` 别名，`typescript` 别名提供工具依赖的 6 版接口。
+
+要在本地验证生产版本，先停止开发服务，再执行以下命令。
 
 ```bash
 npm run build
 npm start
 ```
+
+### 按需添加界面组件
+
+[shadcn/ui 配置](components.json)使用默认的 `base-nova` 预设。组件源码放在 `src/components/ui/`，Tailwind CSS 和主题变量在 [src/app/globals.css](src/app/globals.css) 中维护。以按钮为例，运行 `npx shadcn add button --dry-run` 预览改动，确定需要时去掉 `--dry-run` 即可添加。
 
 ## 参与开发
 

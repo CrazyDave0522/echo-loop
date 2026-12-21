@@ -6,6 +6,8 @@
 
 - **开发语言与界面**　使用 TypeScript 开发网页和数据接口，用 React 构建用户界面。
 - **应用框架**　采用 [Next.js（App Router）](https://nextjs.org/docs)，用同一个项目组织页面、登录流程和数据接口。Next.js [内置 TypeScript 支持](https://nextjs.org/docs/app/getting-started/installation)。
+- **界面组件与样式**　采用 [shadcn/ui](https://ui.shadcn.com/docs/installation/next) 和 [Tailwind CSS](https://tailwindcss.com/docs/installation/framework-guides/nextjs)。按需引入组件，在项目内维护源码和样式。面板布局和数据呈现留到设计阶段。
+- **版本选择**　Node.js、npm、框架和开发工具优先使用相互兼容的最新稳定版。升级时检查依赖兼容性和生产构建，具体版本与启动方式见[本地开发](../../README.md#本地开发)。
 - **网页部署**　将 [Next.js 应用部署到 Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)。
 - **数据库**　使用 [Supabase 提供的 Postgres 数据库](https://supabase.com/docs/guides/database/overview)。平台账号、作品表现和建议记录都要能追溯到对应的回响用户。
 - **用户登录**　首版仅供两位开发同事使用，各自用邮箱和密码登录回响，无需另取用户名。暂不开放自助注册，保留以后开放的可能。
