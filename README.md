@@ -27,3 +27,7 @@
 - 中文名：回响
 - 英文名：Echo Loop
 - 仓库名：`echo-loop`
+
+## 参与开发
+
+所有改动都要从独立分支发起 Pull Request（PR），由仓库所有者 [@CrazyDave0522](https://github.com/CrazyDave0522) 确认后合并到 `main`。首次参与请先看 [Git 协作规则与操作示例](CONTRIBUTING.md)。
