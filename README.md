@@ -49,7 +49,7 @@ npm run dev
 
 打开终端提示的本地地址（默认 `http://localhost:3000`），即可看到回响的起始页。页面入口为 [src/app/page.tsx](src/app/page.tsx)，根布局为 [src/app/layout.tsx](src/app/layout.tsx)。
 
-运行 `npm run lint` 检查代码，运行 `npm run typecheck` 生成路由类型并用 TypeScript 7 检查类型。依照 [Next.js 的兼容方案](https://nextjs.org/docs/app/api-reference/config/eslint#with-typescript-7)，`tsc` 来自 `@typescript/native` 别名，`typescript` 别名提供工具依赖的 6 版接口。
+运行 `npm run lint` 检查代码，运行 `npm run typecheck` 生成路由类型并用 TypeScript 7 检查类型。项目采用 [Next.js 的兼容方案](https://nextjs.org/docs/app/api-reference/config/eslint#with-typescript-7)，`tsc` 来自 `@typescript/native` 别名。ESLint 依赖 TypeScript 6 的接口，当前 `next build` 的内置检查也会从 `typescript` 别名调用 `tsc6`，所以提交前请单独运行类型检查。
 
 要在本地验证生产版本，先停止开发服务，再执行以下命令。
 
@@ -61,6 +61,18 @@ npm start
 ### 按需添加界面组件
 
 [shadcn/ui 配置](components.json)使用默认的 `base-nova` 预设。组件源码放在 `src/components/ui/`，Tailwind CSS 和主题变量在 [src/app/globals.css](src/app/globals.css) 中维护。以按钮为例，运行 `npx shadcn add button --dry-run` 预览改动，确定需要时去掉 `--dry-run` 即可添加。
+
+### 运行测试
+
+安装依赖后即可运行 [Vitest](vitest.config.mts)，无需启动网站或连接数据库。
+
+| 命令 | 用途 |
+| --- | --- |
+| `npm test` | 运行一次，失败时返回非零退出码 |
+| `npm run test:watch` | 文件改动后自动重跑相关测试，按 `q` 退出 |
+| `npm run test:coverage` | 在终端查看覆盖率，在 `coverage/index.html` 查看逐行报告 |
+
+[网页入口测试](tests/web-entry.test.tsx)演示如何用 React Testing Library 和 jsdom 验证同步组件。测试可直接使用 `@/` 路径别名。实际 HTTP 响应和异步服务端组件需要在运行中的应用里验证，见 [Next.js 测试指南](https://nextjs.org/docs/app/guides/testing/vitest)。
 
 ## 参与开发
 
