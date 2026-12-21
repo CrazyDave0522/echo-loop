@@ -13,10 +13,41 @@
 - **数据库**　使用 [Supabase 提供的 Postgres 数据库](https://supabase.com/docs/guides/database/overview)。平台账号、作品表现和建议记录都要能追溯到对应的回响用户。
 - **用户登录**　首版仅供两位开发同事使用，各自用邮箱和密码登录回响，无需另取用户名。暂不开放自助注册，保留以后开放的可能。
 
+## 个人开发者能拿到哪些数据
+
+**调研日期为 2026-12-21。** 当前只有个人开发者身份。关注的是用户照常在抖音和小红书发布后，回响能否发现作品、取得成品并跟踪表现。本次只查阅公开资料和脱敏示例，没有接入真实账号。下列渠道均未选定。
+
+**目前还没有验证通过的免费自动取数方案。** 已查到的官方接口有主体、授权或用途限制。第三方列出了部分所需字段，仍要核实能否合法使用、持续免费且数据可靠。创作者后台的导出示例能帮助核对字段，无法证明后台能自动同步。
+
+### 抖音
+
+- [开发者入驻说明](https://developer.open-douyin.com/docs/resource/zh-CN/developer/join/issues)列出的个人开发者应用类型不含网站应用。网站的[视频互动数据](https://developer.open-douyin.com/capacity-center-page/capacity-detail/7448483112163590181)涉及播放、平均播放时长、点赞、评论和分享，有主体与用途限制。通过[投稿任务绑定视频](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/video-management/posting-task/bind-video)还要求作品经对应应用发布，无法覆盖用户此前自行发布的所有作品。
+- 小程序的[作者视频列表](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/reach-marketing/mount/self_mount/get-user-video-list)要求企业开发者和作者授权，分页时间限制在近 30 天。[特定公开视频实时数据](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/user-video-data/video-data)也要求企业开发者另获权限。示例中的封面、分享链接和计数不能证明能取得完整视频和音轨。
+- [近 30 天视频基础数据（经营授权）](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/user-recent-video-data/get-base-bc)说明后续数据约在次日上午 10 时刷新。[评论列表](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/video-review-data/comment-list)标明暂不开放。即使能读到评论数，也要另查能否读到评论正文。
+
+### 小红书
+
+- [创建应用](https://openaccount.xiaohongshu.com/console/apply)要求主体名称与营业执照一致。按[授权范围](https://openaccount.xiaohongshu.com/docs/scope)，可直接申请的是用户基本信息，读取本人笔记和详细档案仍在内测。
+- [公开接口目录](https://openaccount.xiaohongshu.com/docs/api-reference)没有列出可直接用来跟踪全部笔记表现的接口。[事件通知](https://openaccount.xiaohongshu.com/docs/webhook)覆盖撤销授权和扫码确认，未列出新笔记或互动变化。尚不能确认个人开发者可以自动获取完整图文、视频、评论正文、曝光和观看等数据。
+
+### 其他可核对的来源
+
+**创作者后台导出可用于校验。** [抖音导出字段示例](https://aicsi.cn/materials/tutorial)包含播放量、完播率、平均播放时长和互动。[小红书脱敏样表](https://github.com/DeanThompson/xhs-trail/tree/main/sample-data)及其[读取示例](https://github.com/DeanThompson/xhs-trail/blob/main/src/xhs_trail/import_excel.py)包含曝光、观看量、封面点击率和互动。这些来自第三方示例，试用账号的实际字段、作品标识和统计截止时间仍需核对。一次导出无法还原历史增长过程，日常使用不要求反复导表。
+
+**第三方公开数据只作为候选。** 以 SandBase 为例，[抖音作品列表](https://www.sandbase.ai/apis/douyin/app-v3/user-post-videos)和[小红书笔记列表](https://www.sandbase.ai/apis/xiaohongshu/app-v2/user-posted-notes)列出了作品标识、发布时间、文案和部分互动数据。小红书文档还列出图片和视频流信息。能否稳定获取实际发布版、音轨和全部作品需要实测。供应商的[抖音样例](https://www.sandbase.ai/blog/zh-CN/douyin-creator-video-research-api/)中同一作品的播放量在不同接口上不一致，不能直接据此计算互动率。
+
+## 零支出下还要验证什么
+
+**已确认**　首版不花钱。可以考虑第三方服务，但不能依赖试用赠金、充值、付费补查或超额计费。免费条件不成立时保留数据缺口，不自动切到收费服务。
+
+1. **先核实授权与费用。** 确认服务允许读取、保存和分析自有作品，另行核验[账号归属](dashboard.md#还有哪些选择)。按 SandBase 的[计费说明](https://www.sandbase.ai/docs/guides/billing)，两个列表与其他符合条件的接口共享每个组织每天 100 次免费调用，零余额可用，超过后转为计费。其[服务条款第 9、10 节](https://www.sandbase.ai/terms)要求遵守上游规则，也未保证支出控制能完全避免超支。若不能排除付费风险，就不启用。
+2. **按实际用量算。** 首批两个账号，假设每 4 小时各查一页，每天共 12 次。翻页、作品详情、评论、重试和首次回看历史都另算。这个例子只估算用量，未确定刷新频率。建议每次核对免费资格和剩余额度，无法核对或额度不足时暂停，显示最后成功时间。
+3. **核对真实结果。** 后续在允许的条件下选一组双发和单发作品，对照发布时间、标题、素材版本、互动数和统计截止时间。检查能否在[发布约一天后](monitoring.md#什么时候记录和判断)得到可比数据，能否识别遗漏、延迟和更新失败。
+4. **分别验证托管、存储与 AI。** [Vercel 免费方案](https://vercel.com/pricing)有用途限制，[Supabase 免费方案](https://supabase.com/pricing)有存储、用量和项目暂停条件。数据接口的免费次数不覆盖 AI 模型。需单独验证音视频分析、每周自动生成清单及选中后展开方案能否持续零支出。
+
 ## 技术建议
 
-- **先验证平台数据。** 确认抖音和小红书分别允许获取哪些作品和指标、多久能取得更新，再决定监测方式。
-- **让监测独立于网页运行。** 首版要求[关闭网页后继续记录](monitoring.md)。建议由后台负责数据采集，用户下次访问时从 Supabase 读取记录。具体运行方式待定。
+- **让监测独立于网页运行。** 首版要求[关闭网页后继续记录](monitoring.md)。可评估由 [Supabase 定时任务](https://supabase.com/docs/guides/cron)触发后台检查，用户下次访问时读取记录。具体运行方式待定。
 - **将耗时分析与监测分开。** [Vercel 函数有执行时限](https://vercel.com/docs/functions/configuring-functions/duration)。建议异步处理音视频，让分析耗时或失败不影响指标更新。
 
 可参考 [Supabase 与 Next.js 的集成示例](https://supabase.com/docs/guides/getting-started/quickstarts/nextjs)。
