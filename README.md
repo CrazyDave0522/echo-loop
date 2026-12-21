@@ -30,4 +30,6 @@
 
 ## 参与开发
 
-所有改动都要从独立分支发起 Pull Request（PR），由仓库所有者 [@CrazyDave0522](https://github.com/CrazyDave0522) 确认后合并到 `main`。首次参与请先看 [Git 协作规则与操作示例](CONTRIBUTING.md)。
+项目开发统一使用 [OpenSpec](openspec/config.yaml)。先查阅[现行规格](openspec/specs/)和[进行中的变更](openspec/changes/)，再按[开发与 Git 协作流程](CONTRIBUTING.md)提案、实施、验证和归档。
+
+所有改动都要从独立分支发起 Pull Request（PR），由仓库所有者 [@CrazyDave0522](https://github.com/CrazyDave0522) 确认后合并到 `main`。
