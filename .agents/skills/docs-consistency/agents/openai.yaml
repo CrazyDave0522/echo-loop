@@ -1,0 +1,4 @@
+interface:
+  display_name: "回响文档一致性检查"
+  short_description: "核对多份文档里的产品决定、示例与验收条件，指出冲突和遗漏"
+  default_prompt: "请用 $docs-consistency 核对本次改动涉及的文档，列出冲突双方的出处和待确认项，先不改文件。"
