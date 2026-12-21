@@ -1,17 +1,26 @@
 # Echo Loop 项目协作要求
 
-处理仓库改动前先阅读 [开发与 Git 协作规则](CONTRIBUTING.md) 和 [OpenSpec 配置](openspec/config.yaml)。
+改动前阅读 [开发与 Git 协作规则](CONTRIBUTING.md)。按工作量、复杂度和风险决定是否使用 OpenSpec，按实际改动选择交付检查。
+
+## 何时使用 OpenSpec
+
+- 改字、整理或合并文档、局部样式调整，以及原因明确、影响小且容易验证的修复，**直接修改并验证**，无需提案或归档。
+- 新功能、重要行为或接口变化、跨模块重构、需要分步设计或验收的工作，**使用 OpenSpec**。权限变更、数据迁移等高风险改动即使只有一行也适用。
+- 已纳入进行中变更的任务沿用原计划。若小改动中途变得复杂或风险升高，先补齐计划再继续。两种方式都遵守分支、PR 和所有者确认规则。
 
 ## AI 交付前必查
 
-- AI 每次完成仓库改动后，必须在根目录运行 `npm run check`，即使只改文档、配置或本轮不提交也一样。每次 `git commit` 或报告完成前，确认本轮检查覆盖最终版本。检查后若又改动文件（包括 OpenSpec 归档），必须重新运行。
-- 统一命令依次执行 ESLint、TypeScript 类型检查、CSpell 英文拼写检查、全量 Vitest 和 Next.js 生产构建。五项都要通过，局部测试或人工检查不能替代。仍须完成本次需求的场景验收和 OpenSpec 校验。
-- 对照本次差异逐项校对中文错别字和术语，运行 `git diff --check`，暂存后再运行 `git diff --cached --check`。修改拼写词典前先确认是有效的项目用词。
-- 任一步失败，修复后重跑完整检查。未通过或无法执行时不得提交或宣称完成，说明失败原因和未验证项。交付说明和 PR 都要记录实际检查结果。
+AI 每次 `git commit` 或报告完成前，必须按本次任务的全部改动检查最终版本。即使不提交或省略 OpenSpec，也要执行适用的检查。
 
-## OpenSpec
+- **只改普通文档时**，对新增或修改的文件运行 `npm run spellcheck -- README.md`（替换为实际路径，可传多个）。可跳过 ESLint、类型检查、Vitest 和生产构建。普通文档指不参与构建、测试或运行的说明材料。
+- **其他改动必须运行 `npm run check`**，依次通过 ESLint、TypeScript 类型检查、CSpell 英文拼写检查、全量 Vitest 和 Next.js 生产构建。代码、样式、测试、脚本、依赖、配置、混合改动或影响不明的改动均适用。
+- 每次都要校对中文和术语，完成相关场景验收，运行 `git diff --check`，暂存后再运行 `git diff --cached --check`。改动文档时核对内容、链接、锚点和命令示例，移动或删除时检查指向它的引用。涉及 OpenSpec 文件时另做对应的严格校验。
+- 仅将核实过的项目用词加入拼写词典。
+- 检查后若又修改文件（包括归档），重新判断范围并重跑适用的检查。失败时修复后重跑，未通过或无法执行时不得提交或宣称完成。交付说明和 PR 要记录实际结果、跳过原因及未验证项。
 
-- 所有开发任务统一走 OpenSpec。先在仓库根目录运行 `openspec list --json` 和 `openspec list --specs`，阅读相关规格并复用对应的进行中变更。
+## OpenSpec 流程
+
+- 仅在需要 OpenSpec 时，先阅读 [OpenSpec 配置](openspec/config.yaml)，在仓库根目录运行 `openspec list --json` 和 `openspec list --specs`，阅读相关规格并复用对应的进行中变更。
 - 没有对应变更时，先创建提案，明确范围、验收场景和任务。按需记录技术设计。仅请求提案时，交付计划后等待实施指令。
 - 实施前用 `openspec status --change <name>` 检查计划，按任务逐项实现和验证。需求变化时先更新受影响的变更文档。
 - 运行 `openspec validate <name> --type change --strict`，另行确认任务全部完成且验收通过。归档时同步受影响的规格，再运行 `openspec validate --all --strict` 和 `openspec validate --archived --strict`。PR 关联变更名和对应路径。
