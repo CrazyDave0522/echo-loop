@@ -1,0 +1,58 @@
+# 回响的 Git 协作规则
+
+**所有改动都要先提 Pull Request（PR）。只有仓库所有者 [@CrazyDave0522](https://github.com/CrazyDave0522) 能确认并合并到 `main`。** 这条规则同样适用于所有者自己的改动、文档更新和紧急修复。
+
+## 谁来确认合并
+
+- 贡献者在独立分支上工作，提交 PR 后可以继续修改。没有仓库写入权限时，先 Fork 仓库，再从自己的分支向本仓库提 PR。
+- 任何人都可以参与评审。其他人的 `Approve` 不授予合并权限。所有者看过最新改动后，点击合并即完成最终确认。
+- 自动化工具和 AI 助手提交 PR 后应停下来等待。即使使用所有者的账号，也必须得到所有者明确授权才能代为合并指定 PR。确认后如有新提交，需重新确认。
+
+## 从分支到合并
+
+### 1. 从最新的主分支开始
+
+建议每个分支聚焦一项改动，用简短的分支名说明用途，例如 `feat/account-report`、`fix/empty-chart` 或 `docs/update-readme`。
+
+**如果你有写入权限**，直接克隆本仓库，从 `origin/main` 创建分支。
+
+```bash
+git fetch origin main
+git switch --no-track -c docs/update-readme origin/main
+```
+
+**如果你通过 Fork 参与**，请克隆自己的 Fork，让 `origin` 指向它。用 `upstream` 指向原仓库，从 `upstream/main` 创建分支。如果已配置 `upstream`，跳过第一行。
+
+```bash
+git remote add upstream https://github.com/CrazyDave0522/echo-loop.git
+git fetch upstream main
+git switch --no-track -c docs/update-readme upstream/main
+```
+
+### 2. 检查、提交并推送
+
+只暂存本次改动涉及的文件。检查差异，确认没有混入密钥、账号数据或无关文件。代码改动运行相关测试，文档改动检查内容、链接和命令示例。
+
+```bash
+git add -- README.md
+git diff --cached
+git diff --cached --check
+git commit -m "docs: 补充 README 中的参与开发说明"
+git push -u origin HEAD
+```
+
+### 3. 发起 PR 并处理反馈
+
+在 GitHub 上选择 `CrazyDave0522/echo-loop` 的 `main` 作为目标分支，核对来源分支和 **Files changed**。按 [PR 模板](.github/pull_request_template.md) 写清改动目的、验证结果和需要所有者关注的地方。
+
+收到修改意见后，在原分支继续提交并推送，原 PR 会随之更新。遇到冲突时，在工作分支解决冲突并重新验证，再请所有者查看最新差异。
+
+### 4. 由所有者确认并合并
+
+所有者检查最终差异和验证结果，决定是否合并。尚未确认时，保持 PR 开放。合并后可以删除已合并的工作分支，下次开发再从最新的 `main` 创建分支。
+
+## GitHub 如何保护主分支
+
+[主分支保护规则](https://github.com/CrazyDave0522/echo-loop/rules/30092454) 要求所有人通过 PR 提交改动，禁止直接推送、强制推送和删除 `main`。[合并权限规则](https://github.com/CrazyDave0522/echo-loop/rules/30092456) 只允许所有者通过 PR 更新 `main`。仓库已关闭自动合并。
+
+GitHub 显示的必需批准数为 `0`，表示所有者可以合并自己发起的 PR，无需另找一人批准。其他贡献者仍需等待所有者最终确认并合并。
