@@ -49,17 +49,18 @@ npm run dev
 
 ### 交付前检查
 
-只改不参与构建、测试或运行的文档时，对改动的文件运行拼写检查，例如 `npm run spellcheck -- README.md`。核对内容、链接、锚点和命令示例，校对中文和术语，并运行 `git diff --check`。无需运行测试或构建。
-
-其他改动（包括小修复、配置和混合改动）在仓库根目录运行 `npm run check`。它依次执行以下五步，遇到失败会停止并返回非零退出码。具体要求见 [AI 交付前必查](AGENTS.md#ai-交付前必查)。
+按[交付规则](AGENTS.md#ai-交付前必查)选择命令。只改普通文档时运行 `npm run spellcheck -- README.md`（换成实际文件）和 `npm run docs:check`。其他改动运行 `npm run check`，按下表顺序执行，失败时停止并返回非零退出码。
 
 | 命令 | 检查内容 |
 | --- | --- |
 | `npm run lint` | ESLint 检查代码语法、React Hooks 和 Next.js 规则 |
 | `npm run typecheck` | 生成路由类型，使用 TypeScript 7 检查类型 |
 | `npm run spellcheck` | CSpell 检查源码、测试、配置和文档中的英文拼写 |
+| `npm run docs:check` | 离线核对 Markdown 本地链接、标题锚点、npm 脚本名和项目技能元数据 |
 | `npm test` | 运行全量 Vitest 测试 |
 | `npm run build` | 验证 Next.js 生产构建 |
+
+[文档检查](scripts/check-docs.mts)需要 Git。它读取工作区中的已跟踪文件和未被忽略的新文件，支持相对路径和以 `/` 开头的仓库根路径。归档后也会检查链接。仅在现行文档的行内代码和命令块中核对明写的 npm 脚本名。它不会执行示例或访问外部链接，命令参数、内容含义和技能是否正确触发仍需人工复核。
 
 中文错别字和术语需另行校对。仅将核实过的专有名词加入 [CSpell 配置](cspell.json) 的 `words` 列表。项目采用 [Next.js 的兼容方案](https://nextjs.org/docs/app/api-reference/config/eslint#with-typescript-7)，`tsc` 来自 `@typescript/native` 别名，ESLint 和当前构建内置检查仍依赖 TypeScript 6，因此保留独立的类型检查。
 
