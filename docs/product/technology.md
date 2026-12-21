@@ -23,7 +23,7 @@
 
 - [开发者入驻说明](https://developer.open-douyin.com/docs/resource/zh-CN/developer/join/issues)列出的个人开发者应用类型不含网站应用。网站的[视频互动数据](https://developer.open-douyin.com/capacity-center-page/capacity-detail/7448483112163590181)涉及播放、平均播放时长、点赞、评论和分享，有主体与用途限制。通过[投稿任务绑定视频](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/video-management/posting-task/bind-video)还要求作品经对应应用发布，无法覆盖用户此前自行发布的所有作品。
 - 小程序的[作者视频列表](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/reach-marketing/mount/self_mount/get-user-video-list)要求企业开发者和作者授权，分页时间限制在近 30 天。[特定公开视频实时数据](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/user-video-data/video-data)也要求企业开发者另获权限。示例中的封面、分享链接和计数不能证明能取得完整视频和音轨。
-- [近 30 天视频基础数据（经营授权）](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/user-recent-video-data/get-base-bc)说明后续数据约在次日上午 10 时刷新。[评论列表](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/video-review-data/comment-list)标明暂不开放。即使能读到评论数，也要另查能否读到评论正文。
+- [近 30 天视频基础数据](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/user-recent-video-data/get-base-bc)需要相应授权，后续数据约在次日上午 10 时刷新。[评论列表](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/video-review-data/comment-list)标明暂不开放。即使能读到评论数，也要另查能否读到评论正文。
 
 ### 小红书
 
@@ -51,12 +51,11 @@
 
 | 来源           | 优先核实什么                                                                                                                            | 证据不足时怎么处理                                                                                   |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| 自有账号       | 账号归属、授权范围、作品版本、流量来源和统计窗口。区分每条作品的记录与商品累计值。                                                      | 保留可核对的事实，注明缺项。仅凭一次累计值无法补出[所选时段的变化](monitoring.md#怎样选择查看范围)。 |
-| 同行公开样本   | 分别核实能否查看、保存、分析和持续更新。先用允许使用的单条样本验证[新号选题](decisions.md#新账号从哪里开始)，再估算多个来源的更新用量。 | 标明参考来源与实际可见的指标。无法获取样本时不虚构趋势，也不推算同行的曝光、留存和订单。             |
-| 经营记录       | 确认权限、商品状态、点击和订单的归因范围，以及咨询来源和时间能否核对。                                                                  | 只给出证据支持的[经营判断](monitoring.md#开启经营分析后怎样复盘)，缺少经营记录不影响普通内容分析。   |
+| 自有账号       | 核实账号归属、授权范围、作品版本、流量来源和统计窗口。区分单条作品的表现与账号汇总数据。                                                | 保留可核对的事实，注明缺项。仅凭一次累计值无法补出[所选时段的变化](monitoring.md#怎样选择查看范围)。 |
+| 同行公开样本   | 分别核实能否查看、保存、分析和持续更新。先用允许使用的单条样本验证[新号选题](decisions.md#新账号从哪里开始)，再估算多个来源的更新用量。 | 标明参考来源与实际可见的指标。无法获取样本时不虚构趋势，也不推算同行未公开的曝光量和留存率。         |
 | 用户提供的素材 | 区分获准展示的版本、仅供内部参考的资料和缺失片段，核对使用权限、保存和删除方式。                                                        | 无法确认可以展示时，先标待确认，不作为公开演示的依据。                                               |
 
-前面每天 12 次的示例只计算两个自有账号的列表查询。同行更新、评论、商品数据和新增素材分析都要另算。需分别验证可用额度、暂停条件和恢复方式，不承诺固定研究频率或免费覆盖全部来源。
+前面每天 12 次的示例只计算两个自有账号的列表查询。同行更新、评论和新增素材分析都要另算。需分别验证可用额度、暂停条件和恢复方式，不承诺固定研究频率或免费覆盖全部来源。
 
 ## 技术建议
 
