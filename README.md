@@ -4,7 +4,9 @@
 
 回响是一个规划中的 AI 内容运营决策工具，面向同时运营多个抖音和小红书账号的人。它结合账号定位和每条帖子或视频的表现，串联账号体检、选题、发布前评估、发布后监测与复盘，帮助运营者决定下一条内容做什么。
 
-**[阅读产品讨论稿](docs/product/README.md)** · [数据与监测](docs/product/monitoring.md) · [内容理解](docs/product/content-understanding.md) · [体检、选题与复盘](docs/product/decisions.md)
+回响将以网页应用的形式部署到 Vercel。首版为两位开发同事预建用户，使用用户名和密码登录，暂不开放注册。每位用户都能在个人面板查看自己接入的全部账号及其表现，其他用户的数据不可见。
+
+**[阅读产品讨论稿](docs/product/README.md)** · [网页与账号面板](docs/product/dashboard.md) · [数据与监测](docs/product/monitoring.md) · [内容理解](docs/product/content-understanding.md) · [体检、选题与复盘](docs/product/decisions.md)
 
 ## 计划中的核心能力
 
@@ -26,7 +28,7 @@
 
 ## 当前状态
 
-目前正在讨论产品方案，以上能力均为规划，尚未实现。技术栈、首批接入平台、数据获取方式与更新频率尚未确定。
+目前正在讨论产品方案，尚未开发或部署。面板首页、应用框架、数据库选型、首批接入平台、数据获取方式与更新频率尚未确定。
 
 - 中文名：回响
 - 英文名：Echo Loop
