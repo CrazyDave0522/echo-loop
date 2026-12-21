@@ -2,7 +2,17 @@
 .DS_Store
 Thumbs.db
 
+# Node.js, Next.js and generated TypeScript files
+/node_modules/
+/.next/
+/out/
+/coverage/
+next-env.d.ts
+*.tsbuildinfo
+
 # Local environment and secrets
+.vercel/
+*.pem
 .env
 .env.*
 !.env.example
