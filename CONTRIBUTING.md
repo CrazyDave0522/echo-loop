@@ -29,9 +29,13 @@ git fetch upstream main
 git switch --no-track -c docs/update-readme upstream/main
 ```
 
-### 2. 用 OpenSpec 规划变更
+### 2. 判断是否需要 OpenSpec
 
-项目开发统一使用 [OpenSpec 的 `spec-driven` 流程](openspec/config.yaml)，包括新功能、修复和重构。在仓库根目录运行以下命令，先看[进行中的变更](openspec/changes/)和[现行规格](openspec/specs/)。
+根据工作量、复杂度和实际风险判断。改字、整合文档、局部样式调整或修复原因明确且影响有限的小问题，直接修改，转到第 4 步。无需为此创建 OpenSpec 变更。发现影响扩大时，先重新评估。
+
+新功能、重要行为或接口变更、跨模块重构、需要分步设计或验收的工作使用 [OpenSpec 的 `spec-driven` 流程](openspec/config.yaml)。权限、数据迁移等高风险改动即使只有一行也要走该流程。已纳入进行中变更的任务沿用原计划。
+
+使用 OpenSpec 时，在仓库根目录运行以下命令，先看[进行中的变更](openspec/changes/)和[现行规格](openspec/specs/)。
 
 ```bash
 openspec list --json
@@ -42,16 +46,16 @@ openspec list --specs
 
 在 `openspec/changes/<name>/` 中准备以下内容，动手实现前先核对范围和验收条件。
 
-| 文件 | 需要回答的问题 |
-| --- | --- |
-| `proposal.md` | 要解决什么问题？本次做什么、哪些留到以后？ |
-| `specs/<capability>/spec.md` | 哪些行为会变化？用什么场景验收？ |
-| `design.md` | 有哪些需要说明的技术决策和取舍？按需编写。 |
-| `tasks.md` | 分几步实施？每步怎样验证？ |
+| 文件                         | 需要回答的问题                             |
+| ---------------------------- | ------------------------------------------ |
+| `proposal.md`                | 要解决什么问题？本次做什么、哪些留到以后？ |
+| `specs/<capability>/spec.md` | 哪些行为会变化？用什么场景验收？           |
+| `design.md`                  | 有哪些需要说明的技术决策和取舍？按需编写。 |
+| `tasks.md`                   | 分几步实施？每步怎样验证？                 |
 
-纯文档、工具配置或不改变外部行为的重构也按同一流程跟踪。确定没有规格变化时，在变更的 `.openspec.yaml` 中设置 `skip_specs: true`，并在提案里说明原因。这只跳过规格差异文件，仍需提案、任务和验证记录。
+已采用 OpenSpec 且确定没有规格变化时，在变更的 `.openspec.yaml` 中设置 `skip_specs: true`，并在提案里说明原因。这只跳过规格差异文件，仍需提案、任务和验证记录。
 
-### 3. 实施、验证和归档
+### 3. 实施、验证和归档 OpenSpec 变更
 
 1. 用 `openspec status --change <name>` 查看计划。按 `tasks.md` 逐项实施，验证通过后勾选。需求有变化时先更新提案、相关规格和任务。
 2. 对照验收场景运行相关测试或人工检查，用 `openspec validate <name> --type change --strict` 校验变更文档。两类结果都写入 PR。
@@ -60,12 +64,20 @@ openspec list --specs
 
 ### 4. 检查、提交并推送
 
-AI 助手须遵守 [AI 交付前必查](AGENTS.md#ai-交付前必查)。在归档等修改完成后，对最终版本运行 `npm run check`，并校对改动中的中文和术语。即使本轮不提交，也要在交付前完成。失败时先修复再完整重跑。第 3 步的场景验收和 OpenSpec 校验仍需单独完成。
+AI 助手须遵守 [AI 交付前必查](AGENTS.md#ai-交付前必查)。按本次完整改动选择检查，即使不提交也要验证最终版本。
 
-只暂存本次改动涉及的文件。检查差异，确认没有混入密钥、账号数据或无关文件。以下示例只展示如何提交 README，实际开发时还要暂存相关代码和 OpenSpec 文件。
+| 改动示例                         | OpenSpec      | 交付前检查                                                                        |
+| -------------------------------- | ------------- | --------------------------------------------------------------------------------- |
+| 修正 README 错字、整合产品讨论稿 | 直接修改      | 对改动的文档运行 `npm run spellcheck -- 文件路径`，核对内容、链接、锚点和命令示例 |
+| 修改一行页面文案、修复局部样式   | 直接修改      | `npm run check`，验证受影响的页面                                                 |
+| 新增功能、修改账号访问权限       | 使用 OpenSpec | `npm run check`、场景验收和第 3 步的严格校验                                      |
+
+纯文档检查仅适用于不影响构建、测试或运行的文档。混合改动运行全量检查并核对文档，涉及 OpenSpec 文件时另做相应校验。每次都要校对中文和术语，核对改动是否达到预期。检查失败时修复后重跑。
+
+只暂存本次改动涉及的文件，确认没有混入密钥、账号数据或无关文件。以下示例仅修改 README。
 
 ```bash
-npm run check
+npm run spellcheck -- README.md
 git diff --check
 git add -- README.md
 git diff --cached
@@ -76,7 +88,7 @@ git push -u origin HEAD
 
 ### 5. 发起 PR 并处理反馈
 
-在 GitHub 上选择 `CrazyDave0522/echo-loop` 的 `main` 作为目标分支，核对来源分支和 **Files changed**。按 [PR 模板](.github/pull_request_template.md) 写清改动目的、OpenSpec 变更名及路径、验证结果和需要所有者关注的地方。
+在 GitHub 上选择 `CrazyDave0522/echo-loop` 的 `main` 作为目标分支，核对来源分支和 **Files changed**。按 [PR 模板](.github/pull_request_template.md) 写清改动目的、验证结果和需要所有者关注的地方。使用 OpenSpec 时附变更名及路径，直接修改时简述原因即可。
 
 收到修改意见后，在原分支继续提交并推送，原 PR 会随之更新。遇到冲突时，在工作分支解决冲突并重新验证，再请所有者查看最新差异。
 

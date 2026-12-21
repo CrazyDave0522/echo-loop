@@ -51,7 +51,9 @@ npm run dev
 
 ### 交付前检查
 
-在仓库根目录运行 `npm run check`。它依次执行以下五步，遇到失败会停止并返回非零退出码。AI 修改仓库后必须遵守[交付前检查规则](AGENTS.md#ai-交付前必查)。
+只改不参与构建、测试或运行的文档时，对改动的文件运行拼写检查，例如 `npm run spellcheck -- README.md`。核对内容、链接、锚点和命令示例，校对中文和术语，并运行 `git diff --check`。无需运行测试或构建。
+
+其他改动（包括小修复、配置和混合改动）在仓库根目录运行 `npm run check`。它依次执行以下五步，遇到失败会停止并返回非零退出码。具体要求见 [AI 交付前必查](AGENTS.md#ai-交付前必查)。
 
 | 命令 | 检查内容 |
 | --- | --- |
@@ -87,6 +89,6 @@ npm run dev
 
 ## 参与开发
 
-项目开发统一使用 [OpenSpec](openspec/config.yaml)。先查阅[现行规格](openspec/specs/)和[进行中的变更](openspec/changes/)，再按[开发与 Git 协作流程](CONTRIBUTING.md)提案、实施、验证和归档。
+改字、整合文档和局部小修复可以直接修改并验证。新功能、复杂或高风险改动使用 [OpenSpec](openspec/config.yaml)，先查阅[现行规格](openspec/specs/)和[进行中的变更](openspec/changes/)。详见[开发与 Git 协作流程](CONTRIBUTING.md)。
 
 所有改动都要从独立分支发起 Pull Request（PR），由仓库所有者 [@CrazyDave0522](https://github.com/CrazyDave0522) 确认后合并到 `main`。
