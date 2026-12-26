@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-网页工程已初始化，尚未部署。当前可在本地运行起始页，产品功能仍在讨论，尚未实现。已实现的行为要求见[网页入口规格](openspec/specs/web-entry/spec.md)。
+本地可运行[起始页](openspec/specs/web-entry/spec.md)和[作品监测演示](#运行本地助手演示)，尚未部署。演示使用虚构账号和自制数据。真实账号取数、内容分析和选题等产品功能仍在讨论。
 
 - **开发与部署**　使用 TypeScript、React、Next.js（App Router）、shadcn/ui 和 Tailwind CSS。计划部署到 Vercel，数据库选用 Supabase。
 - **首版约束**　AI 分析可以付费，已按 [OpenAI API 标价试算](docs/product/ai-validation.md#openai-api-费用试算)。双平台取数、获取成品、托管和存储仍[要求零支出](docs/product/technology.md#首版哪些费用可以接受)。不使用第三方取数 API，日常使用不依赖反复手动导表。[双平台自动取数](docs/product/platform-validation.md)尚未通过真实账号验证。
@@ -25,6 +25,22 @@ npm run dev
 ```
 
 打开终端提示的本地地址（默认 `http://localhost:3000`），即可看到回响的起始页。页面入口为 [src/app/page.tsx](src/app/page.tsx)，根布局为 [src/app/layout.tsx](src/app/layout.tsx)。
+
+### 运行本地助手演示
+
+1. 启动开发服务后，在首页选择「查看本地助手演示」，或打开 `/demo/monitoring`。尚无本地记录时可预览完整示例。网页只读，不会启动取数。
+2. 关闭网页，在项目根目录另开终端运行 `npm run demo:monitor`。助手每两秒推进一步，跑完 10 步自动退出。中途退出后再次运行会接着上次的进度继续。
+3. 重新打开报告或点击「刷新进度」。切换「错时双发」和「离线补查」，选择图中的轮次，展开作品核对[统计时段和数据缺口](docs/product/monitoring-validation.md#在仓库里回放监测过程)。
+
+| 命令 | 作用 |
+| --- | --- |
+| `npm run demo:monitor -- --step` | 只推进一步。第 5 步模拟翻页失败，第 6 步重试。 |
+| `npm run demo:monitor -- --fast` | 不等待，直接跑完剩余步骤。 |
+| `npm run demo:monitor -- --reset` | 停止运行中的助手后，用此命令清空演示进度。下次运行从头开始。 |
+
+本地脚本使用 Node.js 内置的 SQLite，将快照保存在 Git 忽略的 `.echo-loop-demo/monitoring.sqlite`。遇到损坏或不兼容的记录，先停止助手，把文件移到其他目录保留，再重新运行。
+
+演示不登录账号、不读取浏览器、不调用平台或 AI，也不安装常驻任务。生产环境访问演示地址返回 404。验收场景见[本地监测演示规格](openspec/specs/local-monitoring-demo/spec.md)。
 
 ### 交付前检查
 
@@ -55,7 +71,7 @@ npm run dev
 
 ### 运行测试
 
-安装依赖后即可运行 [Vitest](vitest.config.mts)，无需启动网站或连接数据库。
+安装依赖后即可运行 [Vitest](vitest.config.mts)，无需启动网站或配置数据库服务。助手命令测试使用临时目录中的 SQLite，不读写项目里的演示进度。
 
 | 命令                    | 用途                                                    |
 | ----------------------- | ------------------------------------------------------- |
