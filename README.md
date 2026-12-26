@@ -11,7 +11,7 @@
 网页工程已初始化，尚未部署。当前可在本地运行起始页，产品功能仍在讨论，尚未实现。已实现的行为要求见[网页入口规格](openspec/specs/web-entry/spec.md)。
 
 - **开发与部署**　使用 TypeScript、React、Next.js（App Router）、shadcn/ui 和 Tailwind CSS。计划部署到 Vercel，数据库选用 Supabase。
-- **首版约束**　日常使用不依赖反复手动导表。个人开发者能否在零支出下持续取得双平台数据、获取成品并完成 AI 分析，仍需[验证](docs/product/technology.md#零支出下还要验证什么)。
+- **首版约束**　AI 分析可以付费，已按 [OpenAI API 标价试算](docs/product/ai-validation.md#openai-api-费用试算)。双平台取数、获取成品、托管和存储仍[要求零支出](docs/product/technology.md#首版哪些费用可以接受)。日常使用不依赖反复手动导表，自动取数方案仍待验证。
 
 ## 本地开发
 
