@@ -24,6 +24,9 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
+  --signal: oklch(0.494 0.214 266);
+  --comparison: oklch(0.485 0.103 175);
+  --warning: oklch(0.505 0.128 52);
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -37,6 +40,9 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: oklch(0.145 0 0);
+    --signal: oklch(0.79 0.12 269);
+    --comparison: oklch(0.79 0.13 174);
+    --warning: oklch(0.812 0.137 76);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);
     --card-foreground: oklch(0.985 0 0);
