@@ -87,6 +87,4 @@ npm run dev
 
 ## 参与开发
 
-改字、整合文档和局部小修复可以直接修改并验证。新功能、复杂或高风险改动使用 [OpenSpec](openspec/config.yaml)，先查阅[现行规格](openspec/specs/)和[进行中的变更](openspec/changes/)。详见[开发与 Git 协作流程](CONTRIBUTING.md)。
-
-所有改动都要从独立分支发起 Pull Request（PR），由仓库所有者 [@CrazyDave0522](https://github.com/CrazyDave0522) 确认后合并到 `main`。
+参阅[与 AI 协作](CONTRIBUTING.md#与-ai-协作)和[从分支到合并](CONTRIBUTING.md#从分支到合并)，了解何时使用 OpenSpec、怎样验收和提交 PR。所有改动由仓库所有者 [@CrazyDave0522](https://github.com/CrazyDave0522) 确认后合并到 `main`。
