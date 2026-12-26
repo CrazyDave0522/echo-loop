@@ -30,14 +30,14 @@ npm run dev
 
 按[交付规则](AGENTS.md#ai-交付前必查)选择命令。只改普通文档时运行 `npm run spellcheck -- README.md`（换成实际文件）和 `npm run docs:check`。其他改动运行 `npm run check`，按下表顺序执行，失败时停止并返回非零退出码。
 
-| 命令 | 检查内容 |
-| --- | --- |
-| `npm run lint` | ESLint 检查代码语法、React Hooks 和 Next.js 规则 |
-| `npm run typecheck` | 生成路由类型，使用 TypeScript 7 检查类型 |
-| `npm run spellcheck` | CSpell 检查源码、测试、配置和文档中的英文拼写 |
+| 命令                 | 检查内容                                                         |
+| -------------------- | ---------------------------------------------------------------- |
+| `npm run lint`       | ESLint 检查代码语法、React Hooks 和 Next.js 规则                 |
+| `npm run typecheck`  | 生成路由类型，使用 TypeScript 7 检查类型                         |
+| `npm run spellcheck` | CSpell 检查源码、测试、配置和文档中的英文拼写                    |
 | `npm run docs:check` | 离线核对 Markdown 本地链接、标题锚点、npm 脚本名和项目技能元数据 |
-| `npm test` | 运行全量 Vitest 测试 |
-| `npm run build` | 验证 Next.js 生产构建 |
+| `npm test`           | 运行全量 Vitest 测试                                             |
+| `npm run build`      | 验证 Next.js 生产构建                                            |
 
 [文档检查](scripts/check-docs.mts)需要 Git。它读取工作区中的已跟踪文件和未被忽略的新文件，支持相对路径和以 `/` 开头的仓库根路径。归档后也会检查链接。仅在现行文档的行内代码和命令块中核对明写的 npm 脚本名。它不会执行示例或访问外部链接，命令参数、内容含义和技能是否正确触发仍需人工复核。
 
@@ -57,10 +57,10 @@ npm run dev
 
 安装依赖后即可运行 [Vitest](vitest.config.mts)，无需启动网站或连接数据库。
 
-| 命令 | 用途 |
-| --- | --- |
-| `npm test` | 运行一次，失败时返回非零退出码 |
-| `npm run test:watch` | 文件改动后自动重跑相关测试，按 `q` 退出 |
+| 命令                    | 用途                                                    |
+| ----------------------- | ------------------------------------------------------- |
+| `npm test`              | 运行一次，失败时返回非零退出码                          |
+| `npm run test:watch`    | 文件改动后自动重跑相关测试，按 `q` 退出                 |
 | `npm run test:coverage` | 在终端查看覆盖率，在 `coverage/index.html` 查看逐行报告 |
 
 [网页入口测试](tests/web-entry.test.tsx)演示如何用 React Testing Library 和 jsdom 验证同步组件。测试可直接使用 `@/` 路径别名。实际 HTTP 响应和异步服务端组件需要在运行中的应用里验证，见 [Next.js 测试指南](https://nextjs.org/docs/app/guides/testing/vitest)。
