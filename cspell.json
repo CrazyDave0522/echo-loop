@@ -7,5 +7,5 @@
     "**/*.{ts,tsx,mts,cts,js,jsx,mjs,cjs,css,html,md,mdx,json,jsonc,yaml,yml,sql,txt}"
   ],
   "ignorePaths": ["**/package-lock.json"],
-  "words": ["openspec", "shadcn"]
+  "words": ["aweme", "digg", "openspec", "shadcn", "spctl"]
 }
