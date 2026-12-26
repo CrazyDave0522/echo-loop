@@ -2,7 +2,7 @@
 
 [返回讨论稿](README.md) · [网页与账号面板](dashboard.md) · [数据与监测](monitoring.md)
 
-## 已确定的选择
+## 已确认的技术选择
 
 - **开发语言与界面**　使用 TypeScript 开发网页和数据接口，用 React 构建用户界面。
 - **应用框架**　采用 [Next.js（App Router）](https://nextjs.org/docs)，用同一个项目组织页面、登录流程和数据接口。Next.js [内置 TypeScript 支持](https://nextjs.org/docs/app/getting-started/installation)。
@@ -11,39 +11,43 @@
 - **自动化测试**　用 [Vitest](https://vitest.dev/guide/) 做单元测试，配合 React Testing Library 验证同步组件。运行方式见[测试说明](../../README.md#运行测试)。
 - **网页部署**　将 [Next.js 应用部署到 Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)。
 - **数据库**　使用 [Supabase 提供的 Postgres 数据库](https://supabase.com/docs/guides/database/overview)。平台账号、作品表现和建议记录都要能追溯到对应的回响用户。
-- **用户登录**　首版仅供两位开发同事使用，各自用邮箱和密码登录回响，无需另取用户名。暂不开放自助注册，保留以后开放的可能。
+- **用户登录**　遵循[首版登录要求](dashboard.md#谁能登录回响)，无需另取用户名。已确定在 Supabase 中[预建用户](#首版怎样创建两个用户)，具体[身份验证服务](#登录功能怎样实现)仍待决定。
 
 ## 个人开发者能拿到哪些数据
 
-**调研日期为 2026-12-21。** 当前只有个人开发者身份。关注的是用户照常在抖音和小红书发布后，回响能否发现作品、取得成品并跟踪表现。本次只查阅公开资料和脱敏示例，没有接入真实账号。下列渠道均未选定。
+**2026-12-26 复核。** 当前只有个人开发者身份。目标是用户照常发布后，回响能自动发现作品、取得成品并跟踪表现。已在本地核对[双平台公开样例](platform-validation.md)，未接入真实账号。下列渠道均未选定。
 
-**目前还没有验证通过的免费自动取数方案。** 已查到的官方接口有主体、授权或用途限制。第三方列出了部分所需字段，仍要核实能否合法使用、持续免费且数据可靠。创作者后台的导出示例能帮助核对字段，无法证明后台能自动同步。
+**目前没有验证通过的免费自动取数渠道。** 先核对开发者资格、授权用途和每个接口的实际费用。公开样例可以帮助核对字段，不能证明关掉网页后还能持续同步。
 
 ### 抖音
 
-- [开发者入驻说明](https://developer.open-douyin.com/docs/resource/zh-CN/developer/join/issues)列出的个人开发者应用类型不含网站应用。网站的[视频互动数据](https://developer.open-douyin.com/capacity-center-page/capacity-detail/7448483112163590181)涉及播放、平均播放时长、点赞、评论和分享，有主体与用途限制。通过[投稿任务绑定视频](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/video-management/posting-task/bind-video)还要求作品经对应应用发布，无法覆盖用户此前自行发布的所有作品。
-- 小程序的[作者视频列表](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/reach-marketing/mount/self_mount/get-user-video-list)要求企业开发者和作者授权，分页时间限制在近 30 天。[特定公开视频实时数据](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/user-video-data/video-data)也要求企业开发者另获权限。示例中的封面、分享链接和计数不能证明能取得完整视频和音轨。
-- [近 30 天视频基础数据](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/user-recent-video-data/get-base-bc)需要相应授权，后续数据约在次日上午 10 时刷新。[评论列表](https://developer.open-douyin.com/docs/resource/zh-CN/mini-app/develop/server/basic-abilities/video-id-convert/video-review-data/comment-list)标明暂不开放。即使能读到评论数，也要另查能否读到评论正文。
+[个人身份不能直接创建网站应用](https://developer.open-douyin.com/docs/resource/zh-CN/developer/join/issues)。已查到的[网站和小程序接口](platform-validation.md#正常发布后能否自动跟踪)还有主体、用户授权和使用场景限制。通过[投稿任务绑定视频](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/video-management/posting-task/bind-video)要求作品经对应应用发布，无法覆盖用户此前自行发布的所有作品。
 
 ### 小红书
 
-- [创建应用](https://openaccount.xiaohongshu.com/console/apply)要求主体名称与营业执照一致。按[授权范围](https://openaccount.xiaohongshu.com/docs/scope)，可直接申请的是用户基本信息，读取本人笔记和详细档案仍在内测。
-- [公开接口目录](https://openaccount.xiaohongshu.com/docs/api-reference)没有列出可直接用来跟踪全部笔记表现的接口。[事件通知](https://openaccount.xiaohongshu.com/docs/webhook)覆盖撤销授权和扫码确认，未列出新笔记或互动变化。尚不能确认个人开发者可以自动获取完整图文、视频、评论正文、曝光和观看等数据。
+[读取本人笔记和详细档案](https://openaccount.xiaohongshu.com/docs/scope)仍在内测。[公开接口目录](https://openaccount.xiaohongshu.com/docs/api-reference)没有列出可直接跟踪全部笔记表现的接口。即使可以登录，也需另行验证[图文和视频的实际覆盖范围](platform-validation.md#正常发布后能否自动跟踪)。
 
 ### 其他可核对的来源
 
-**创作者后台导出可用于校验。** [抖音导出字段示例](https://aicsi.cn/materials/tutorial)包含播放量、完播率、平均播放时长和互动。[小红书脱敏样表](https://github.com/DeanThompson/xhs-trail/tree/main/sample-data)及其[读取示例](https://github.com/DeanThompson/xhs-trail/blob/main/src/xhs_trail/import_excel.py)包含曝光、观看量、封面点击率和互动。这些来自第三方示例，试用账号的实际字段、作品标识和统计截止时间仍需核对。一次导出无法还原历史增长过程，日常使用不要求反复导表。
+**创作者后台导出可用于校验。** [抖音示例和小红书脱敏样表](platform-validation.md#公开样例实际读到了什么)能核对部分字段，但缺少明确的统计截止时间。日常使用不要求反复导表。
 
 **第三方公开数据只作为候选。** 以 SandBase 为例，[抖音作品列表](https://www.sandbase.ai/apis/douyin/app-v3/user-post-videos)和[小红书笔记列表](https://www.sandbase.ai/apis/xiaohongshu/app-v2/user-posted-notes)列出了作品标识、发布时间、文案和部分互动数据。小红书文档还列出图片和视频流信息。能否稳定获取实际发布版、音轨和全部作品需要实测。供应商的[抖音样例](https://www.sandbase.ai/blog/zh-CN/douyin-creator-video-research-api/)中同一作品的播放量在不同接口上不一致，不能直接据此计算互动率。
 
-## 零支出下还要验证什么
+## 首版哪些费用可以接受
 
-**已确认**　首版不花钱。可以考虑第三方服务，但不能依赖试用赠金、充值、付费补查或超额计费。免费条件不成立时保留数据缺口，不自动切到收费服务。
+**AI 分析可以付费。** 选题生成与调整、文案和成片评估、发布后的内容分析与复盘都在此范围内。运营者已确认可使用单独计费的 OpenAI 官方 API。当前只按[公开标价试算](ai-validation.md#openai-api-费用试算)，尚未接入，具体模型和预算上限待定。
 
-1. **先核实授权与费用。** 确认服务允许读取、保存和分析自有作品，另行核验[账号归属](dashboard.md#还有哪些选择)。按 SandBase 的[计费说明](https://www.sandbase.ai/docs/guides/billing)，两个列表与其他符合条件的接口共享每个组织每天 100 次免费调用，零余额可用，超过后转为计费。其[服务条款第 9、10 节](https://www.sandbase.ai/terms)要求遵守上游规则，也未保证支出控制能完全避免超支。若不能排除付费风险，就不启用。
-2. **按实际用量算。** 首批两个账号，假设每 4 小时各查一页，每天共 12 次。翻页、作品详情、评论、重试和首次回看历史都另算。这个例子只估算用量，未确定刷新频率。建议每次核对免费资格和剩余额度，无法核对或额度不足时暂停，显示最后成功时间。
+**取数、获取成品、托管和存储仍要求零支出。** 可以考虑第三方服务，但这些环节不能依赖试用赠金、充值、付费补查或超额计费。免费条件不成立时保留数据缺口，不自动切到收费服务。
+
+**估算用量的依据**　试用者每周大约制作并发布 3～5 条新内容，大多一稿双发，两边的标题和文案也接近，少数只发一个平台。这个数量来自试用习惯，与[推荐条数](recommendations.md#每周自动生成选题清单)无关。每周清单按共同策划的组数和单独运营的账号数估算生成用量，另算选题展开、成品分析和每次发布的监测。
+
+**发布前评估单独核算**　例如，用户先[提交文案](recommendations.md#发布前怎样检查文案和成片)，再分别提交两版成片，最后把第二版发到两个平台。这是 3 次评估、2 次发布。分别记录文案和成片的处理时间、模型用量与费用。存储量另算，核对能否留在免费额度内。
+
+1. **先核实取数授权与费用。** 确认服务允许读取、保存和分析自有作品，另行核验[账号归属](dashboard.md#还有哪些选择)。逐个接口查免费资格。SandBase 的抖音作品列表可共享免费次数，小红书笔记列表按次收费，[两边的费用分开算](platform-validation.md#第三方接口能否零支出)。若不能排除付费风险，就不启用。
+2. **估算取数次数。** 首批两个账号，假设每 4 小时各查一页，每天共 12 次。翻页、作品详情、评论、重试和首次回看历史都另算。这个例子只估算用量，未确定刷新频率。建议每次核对免费资格和剩余额度，无法核对或额度不足时暂停，显示最后成功时间。
 3. **核对真实结果。** 后续在允许的条件下选一组双发和单发作品，对照发布时间、标题、素材版本和互动数。分别记录检查时间和平台提供的统计截止时间，核对[发布约一天后](monitoring.md#什么时候记录和判断)能否取得可比数据，能否识别截止时间缺失、更新延迟和取数失败。
-4. **分别验证托管、存储与 AI。** [Vercel 免费方案](https://vercel.com/pricing)有用途限制，[Supabase 免费方案](https://supabase.com/pricing)有存储、用量和项目暂停条件。数据接口的免费次数不覆盖 AI 模型。需单独验证音视频分析、每周自动生成清单及选中后展开方案能否持续零支出。
+4. **核对托管和存储条件。** [Vercel 免费方案](https://vercel.com/pricing)有用途限制，[Supabase 免费方案](https://supabase.com/pricing)有存储、用量和项目暂停条件。需验证关页后持续运行和中断恢复。
+5. **核实 AI 的效果和费用。** 用[同一批自制素材](ai-validation.md)复查转写、选题和缺失素材判断。分开记录每项任务的模型、输入输出用量、重试和实际费用，核对相同发布版能否复用分析结果。
 
 ## 新增数据来源怎样验证
 
@@ -52,7 +56,7 @@
 | 来源           | 优先核实什么                                                                                                                            | 证据不足时怎么处理                                                                                   |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
 | 自有账号       | 核实账号归属、授权范围、作品版本和统计窗口。区分单条作品的表现与账号汇总数据。                                                          | 保留可核对的事实，注明缺项。仅凭一次累计值无法补出[所选时段的变化](monitoring.md#怎样选择查看范围)。 |
-| 同行公开样本   | 分别核实能否查看、保存、分析和持续更新。先用允许使用的单条样本验证[新号选题](decisions.md#新账号从哪里开始)，再估算多个来源的更新用量。 | 标明参考来源与实际可见的指标。无法获取样本时不虚构趋势，也不推算同行未公开的曝光量和留存率。         |
+| 同行公开样本   | 分别核实能否查看、保存、分析和持续更新。先用允许使用的单条样本验证[新号选题](recommendations.md#新账号从哪里开始)，再估算多个来源的更新用量。 | 标明参考来源与实际可见的指标。无法获取样本时不虚构趋势，也不推算同行未公开的曝光量和留存率。         |
 | 用户提供的素材 | 区分获准展示的版本、仅供内部参考的资料和缺失片段，核对使用权限、保存和删除方式。                                                        | 无法确认可以展示时，先标待确认，不作为公开演示的依据。                                               |
 
 前面每天 12 次的示例只计算两个自有账号的列表查询。同行更新、评论和新增素材分析都要另算。需分别验证可用额度、暂停条件和恢复方式，不承诺固定研究频率或免费覆盖全部来源。
@@ -68,14 +72,14 @@
 
 **已确认**　试用前，项目所有者提供两个登录邮箱。维护者在 Supabase 中为两位同事各建一个回响用户，分别设置初始密码。两人用各自的邮箱和初始密码登录网页。创建回响用户无需提供抖音或小红书的密码。
 
-**安全建议**　建号时为每人独立生成随机强密码。项目所有者通过密码管理器把每个密码单独分享给对应的同事。数据库保存密码的加盐哈希，不保存明文密码。真实邮箱、密码和管理密钥都不写进仓库、PR 或日志。参见 [OWASP 密码存储指南](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)。
+**建议**　建号时为每人独立生成随机强密码。项目所有者通过密码管理器把每个密码单独分享给对应的同事。数据库保存密码的加盐哈希，不保存明文密码。真实邮箱、密码和管理密钥都不写进仓库、PR 或日志。参见 [OWASP 密码存储指南](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)。
 
 ## 登录功能怎样实现
 
-**建议，尚未定案**　采用 Supabase Auth。它支持[邮箱和密码登录](https://supabase.com/docs/guides/auth/passwords)，并负责[密码哈希和校验](https://supabase.com/docs/guides/auth/password-security)。如果采用这一方案，首版可以这样处理。
+**建议**　可采用 Supabase Auth。它支持[邮箱和密码登录](https://supabase.com/docs/guides/auth/passwords)，并负责[密码哈希和校验](https://supabase.com/docs/guides/auth/password-security)。如果采用这一方案，首版可以这样处理。
 
 1. 在服务端使用[管理员创建用户接口](https://supabase.com/docs/reference/javascript/auth-admin-createuser)预建两个用户。管理密钥只留在服务端，业务表无需另存密码。
 2. 登录页不提供注册入口，并在[身份验证设置](https://supabase.com/docs/guides/auth/general-configuration)中关闭自助注册。即使第三个人直接请求注册接口，也无法自行创建用户。
 3. 按登录用户的唯一标识关联平台账号和运营记录。建议用[行级安全策略](https://supabase.com/docs/guides/database/postgres/row-level-security)限制数据访问，并按[面板可见范围](dashboard.md#怎样核对可见范围)核对统计、提醒和 AI 回答。
 
-**待确认**　身份验证服务、图片与视频原件的存放位置、平台数据的获取方式和频率、后台监测与音视频分析在哪里运行，仍待讨论。
+**待决定**　身份验证服务、图片与视频原件的存放位置、平台数据的获取方式和频率、后台监测与音视频分析在哪里运行，仍待讨论。
