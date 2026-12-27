@@ -19,7 +19,7 @@
 
 ### 抖音
 
-优先验证[抖音官方命令行工具](platform-validation.md#抖音官方工具能查什么)。它允许按发布时间查询自己的作品，也能单独请求文本。下一步要核实个人号能否发现从手机发布的视频、能否反复获取同一条作品的最新指标，以及授权有效期、费用和频次限制。
+优先验证[抖音官方命令行工具](platform-validation.md#抖音官方工具能查什么)。它允许按发布时间查询自己的作品，也能单独请求文本。当前[设备验证未通过](platform-validation.md#抖音扫码卡在哪一步)。需先在符合条件的环境中由本人完成扫码，再核实个人号能否发现从手机发布的视频、能否反复获取同一条作品的最新指标，以及授权有效期、费用和频次限制。
 
 [个人身份不能直接创建网站应用](https://developer.open-douyin.com/docs/resource/zh-CN/developer/join/issues)。已查到的[网站和小程序接口](platform-validation.md#正常发布后能否自动跟踪)还有主体、用户授权和使用场景限制。通过[投稿任务绑定视频](https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/video-management/posting-task/bind-video)要求作品经对应应用发布，无法覆盖用户此前自行发布的所有作品。
 

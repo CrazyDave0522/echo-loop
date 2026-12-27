@@ -8,7 +8,7 @@
 
 ## 当前状态
 
-本地可运行[起始页](openspec/specs/web-entry/spec.md)和[作品监测演示](#运行本地助手演示)，尚未部署。演示使用虚构账号和自制数据。真实账号取数、内容分析和选题等产品功能仍在讨论。
+本地可运行[起始页](openspec/specs/web-entry/spec.md)和[作品监测演示](#运行本地助手演示)，尚未部署。演示使用虚构账号和自制数据。另有独立的[抖音只读核验命令](#核验抖音本人作品列表)。首次联网实测停在扫码前的设备验证，尚未取得真实作品。
 
 - **开发与部署**　使用 TypeScript、React、Next.js（App Router）、shadcn/ui 和 Tailwind CSS。计划部署到 Vercel，数据库选用 Supabase。
 - **首版约束**　AI 分析可以付费，已按 [OpenAI API 标价试算](docs/product/ai-validation.md#openai-api-费用试算)。双平台取数、获取成品、托管和存储仍[要求零支出](docs/product/technology.md#首版哪些费用可以接受)。不使用第三方取数 API，日常使用不依赖反复手动导表。[双平台自动取数](docs/product/platform-validation.md)尚未通过真实账号验证。
@@ -41,6 +41,20 @@ npm run dev
 本地脚本使用 Node.js 内置的 SQLite，将快照保存在 Git 忽略的 `.echo-loop-demo/monitoring.sqlite`。遇到损坏或不兼容的记录，先停止助手，把文件移到其他目录保留，再重新运行。
 
 演示不登录账号、不读取浏览器、不调用平台或 AI，也不安装常驻任务。生产环境访问演示地址返回 404。验收场景见[本地监测演示规格](openspec/specs/local-monitoring-demo/spec.md)。
+
+### 核验抖音本人作品列表
+
+这个开发命令独立于网页和演示数据库。先看[联网实测记录](docs/product/platform-validation.md#抖音扫码卡在哪一步)和[抖音 CLI 使用说明](https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/microapp/86028a46-aa98-44d8-96eb-7b6add11cbe9.html)。命令不会安装工具、发起扫码或索要登录凭据。
+
+| 命令 | 作用 |
+| --- | --- |
+| `npm run douyin:check` | 只检查本机文件和系统执行条件，不启动抖音工具。 |
+| `npm run douyin:check -- --preview` | 启动官方工具核对查询参数，不提交作品查询。官方工具仍可能联网检查版本。 |
+| `npm run douyin:check -- --read` | 仅在本人已通过官方工具登录、核对账号和权限并同意本次读取后使用。查询近 7 天发布的本人作品，最多 1 页、3 条。 |
+
+默认检查 `~/.local/bin/douyin-open-cli`。其他位置用绝对路径，例如 `npm run douyin:check -- --preview --cli /opt/douyin-open-cli`。当前只核对了 macOS 和 Linux 的 ARM64、x86-64 独立发行文件 1.0.12。拒绝符号链接和可能自动升级的受管安装。macOS 执行评估未通过时保留系统保护。Linux ARM64 只开放预览。
+
+读取时会在预览前后核对登录状态和账号标识。遇到收费提示、账号变化、超时或异常返回就停止，不自动重试。报告只列出能识别各字段的作品数和其中的零值数，不展示原始内容，也不会把账号数据写到演示里。没有样本时仍无法判断字段是否可用。
 
 ### 交付前检查
 
