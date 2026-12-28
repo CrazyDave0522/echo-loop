@@ -208,9 +208,9 @@ function Illustration({ source }: { source: Material }) {
   }
 }
 
-export function TopicArt({ source }: { source: Material }) {
+export function SampleArt({ source }: { source: Material }) {
   return (
-    <svg aria-hidden viewBox="0 0 120 100">
+    <svg aria-hidden viewBox="0 0 120 100" preserveAspectRatio="xMidYMid slice">
       <Illustration source={source} />
     </svg>
   );

@@ -11,7 +11,7 @@ import {
   type PlannedTopic,
   type TopicPlan,
 } from "@/lib/topic-planner/plan";
-import { TopicArt } from "./topic-art";
+import { SampleArt } from "../sample-art";
 import styles from "./planner.module.css";
 
 type TopicListProps = {
@@ -37,7 +37,7 @@ function TopicDetails({
   return (
     <details className="group">
       <summary className={styles.topic}>
-        <TopicArt source={topic.sources[0]} />
+        <SampleArt source={topic.sources[0]} />
         <span className="flex min-w-0 flex-col gap-1.5">
           <span className="flex items-baseline gap-2 text-base font-semibold leading-snug sm:text-lg">
             <span className="text-sm text-signal">0{index + 1}</span>

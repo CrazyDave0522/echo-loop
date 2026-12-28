@@ -26,13 +26,16 @@ test("首页显示中英文名称和产品说明", () => {
   ).toBeVisible();
 });
 
-test("首页只在开发模式提供两个本地演示入口", () => {
+test("首页只在开发模式提供三个本地演示入口", () => {
   try {
     vi.stubEnv("NODE_ENV", "development");
     const { rerender } = render(<Home />);
     expect(
       screen.getByRole("link", { name: "查看本周选题演示" }),
     ).toHaveAttribute("href", "/demo/topics");
+    expect(
+      screen.getByRole("link", { name: "查看发布前评估演示" }),
+    ).toHaveAttribute("href", "/demo/review");
     expect(
       screen.getByRole("link", { name: "查看本地助手演示" }),
     ).toHaveAttribute("href", "/demo/monitoring");
