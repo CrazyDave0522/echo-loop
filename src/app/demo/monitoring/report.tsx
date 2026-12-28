@@ -1,17 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import {
-  AudioLines,
   ChevronLeft,
   ChevronRight,
   RefreshCw,
   Terminal,
   X,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { clock } from "@/lib/monitoring-demo/monitor.mts";
 import {
   timeline,
@@ -20,9 +17,13 @@ import {
 } from "@/lib/monitoring-demo/scenarios.mts";
 import { RoundChart } from "./round-chart";
 import { Works } from "./works";
-import styles from "./report.module.css";
+import { DemoPage } from "../demo-page";
+import styles from "../demo.module.css";
 
-const scenes = { paired: "错时双发", recovery: "离线补查" };
+const scenes = {
+  paired: { label: "错时双发" },
+  recovery: { label: "离线补查" },
+};
 type Scene = keyof typeof scenes;
 
 function RunGuide() {
@@ -109,136 +110,82 @@ export function Report({
   }
 
   return (
-    <div
-      className={cn(styles.report, "min-h-svh bg-muted/50 pb-14 tabular-nums")}
-    >
-      <header className="border-b bg-card">
-        <div
-          className={cn(
-            styles.wrap,
-            "flex h-16 items-center justify-between gap-2",
-          )}
-        >
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-lg font-bold"
-            aria-label="回响首页"
+    <DemoPage
+      title="作品监测"
+      description={
+        isPreview
+          ? "示例预览 · 尚无本地进度，点「运行说明」开始。"
+          : "本地进度 " +
+            frames.length +
+            " / " +
+            times.length +
+            " · " +
+            (frames.length === times.length
+              ? "回放已结束"
+              : "已保存到" + clock(frames.at(-1)!.time))
+      }
+      scenes={scenes}
+      scene={scene}
+      onSelect={(key) => {
+        setScene(key);
+        setSelected(null);
+      }}
+      actions={
+        <>
+          <RunGuide />
+          <button
+            className={styles.control}
+            disabled={pending}
+            onClick={refresh}
           >
-            <AudioLines
+            <RefreshCw
               aria-hidden
-              size={31}
-              strokeWidth={2.8}
-              className="text-signal"
+              className={pending ? "motion-safe:animate-spin" : ""}
+              size={15}
             />
-            回响
-            <span className="ml-2 hidden border-l pl-4 text-sm font-normal text-muted-foreground sm:block">
-              本地助手
-            </span>
-          </Link>
+            刷新进度
+          </button>
+        </>
+      }
+    >
+      <section
+        className="overflow-hidden rounded-2xl border bg-card"
+        aria-labelledby="chart-title"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-5 sm:px-6">
+          <h2 id="chart-title" className="text-lg font-bold">
+            {scene === "paired" ? "每轮收到的评论数" : "累计发现的作品数"}
+          </h2>
           <div className="flex items-center gap-2">
-            <RunGuide />
+            <span className="mr-1 text-sm text-muted-foreground">
+              第 {index + 1} / {rounds.length} 轮
+            </span>
             <button
               className={styles.control}
-              disabled={pending}
-              onClick={refresh}
+              aria-label="上一轮"
+              disabled={index === 0}
+              onClick={() => setSelected(index - 1)}
             >
-              <RefreshCw
-                aria-hidden
-                className={pending ? "motion-safe:animate-spin" : ""}
-                size={15}
-              />
-              刷新进度
+              <ChevronLeft size={16} aria-hidden />
+            </button>
+            <button
+              className={styles.control}
+              aria-label="下一轮"
+              disabled={index === last}
+              onClick={() => setSelected(index + 1)}
+            >
+              <ChevronRight size={16} aria-hidden />
             </button>
           </div>
         </div>
-      </header>
-
-      <main className={styles.wrap}>
-        <div className="mb-6 mt-8 flex flex-wrap items-end justify-between gap-5 sm:mt-10">
-          <div>
-            <div className="flex items-center gap-3">
-              <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-                作品监测
-              </h1>
-              <span className="rounded-md bg-signal/10 px-2 py-1 text-xs font-semibold text-signal">
-                模拟数据
-              </span>
-            </div>
-            <p
-              role="status"
-              className="mt-2.5 text-sm leading-6 text-muted-foreground"
-            >
-              {isPreview
-                ? "示例预览 · 尚无本地进度，点「运行说明」开始。"
-                : "本地进度 " +
-                  frames.length +
-                  " / " +
-                  times.length +
-                  " · " +
-                  (frames.length === times.length
-                    ? "回放已结束"
-                    : "已保存到" + clock(frames.at(-1)!.time))}
-            </p>
-          </div>
-          <div
-            role="group"
-            aria-label="选择场景"
-            className="flex w-full rounded-xl border bg-card p-1 sm:w-auto"
-          >
-            {(Object.keys(scenes) as Scene[]).map((key) => (
-              <button
-                key={key}
-                aria-pressed={scene === key}
-                className="flex-1 whitespace-nowrap rounded-lg px-5 py-2 text-sm font-semibold hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground"
-                onClick={() => {
-                  setScene(key);
-                  setSelected(null);
-                }}
-              >
-                {scenes[key]}
-              </button>
-            ))}
-          </div>
-        </div>
-        <section
-          className="overflow-hidden rounded-2xl border bg-card"
-          aria-labelledby="chart-title"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-3 px-4 pt-5 sm:px-6">
-            <h2 id="chart-title" className="text-lg font-bold">
-              {scene === "paired" ? "每轮收到的评论数" : "累计发现的作品数"}
-            </h2>
-            <div className="flex items-center gap-2">
-              <span className="mr-1 text-sm text-muted-foreground">
-                第 {index + 1} / {rounds.length} 轮
-              </span>
-              <button
-                className={styles.control}
-                aria-label="上一轮"
-                disabled={index === 0}
-                onClick={() => setSelected(index - 1)}
-              >
-                <ChevronLeft size={16} aria-hidden />
-              </button>
-              <button
-                className={styles.control}
-                aria-label="下一轮"
-                disabled={index === last}
-                onClick={() => setSelected(index + 1)}
-              >
-                <ChevronRight size={16} aria-hidden />
-              </button>
-            </div>
-          </div>
-          <RoundChart
-            scene={scene}
-            rounds={rounds}
-            index={index}
-            select={setSelected}
-          />
-        </section>
-        <Works key={scene} accounts={current[scene]} time={current.time} />
-      </main>
-    </div>
+        <RoundChart
+          scene={scene}
+          rounds={rounds}
+          index={index}
+          select={setSelected}
+        />
+      </section>
+      <Works key={scene} accounts={current[scene]} time={current.time} />
+    </DemoPage>
   );
 }

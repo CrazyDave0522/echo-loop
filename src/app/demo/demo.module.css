@@ -1,0 +1,54 @@
+.page {
+  background-color: color-mix(in oklch, var(--background), var(--muted));
+  color: var(--foreground);
+}
+
+.wrap {
+  width: min(72rem, 100% - 3rem);
+  margin-inline: auto;
+}
+
+.page :is(button, summary, a, input, select):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.page button {
+  cursor: pointer;
+}
+
+.page button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.control {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding-inline: 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.control:enabled:hover {
+  background-color: var(--accent);
+}
+
+@media (width < 48rem) {
+  .wrap {
+    width: calc(100% - 1.5rem);
+  }
+}
+
+@media (width < 36rem) {
+  .control {
+    font-size: 0.8rem;
+    padding-inline: 0.45rem;
+  }
+}
