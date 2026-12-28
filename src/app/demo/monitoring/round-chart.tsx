@@ -105,11 +105,13 @@ export function RoundChart({ scene, rounds, index, select }: ChartProps) {
             return (
               <button
                 key={frame.time}
-                aria-label={time + "，" + label}
                 aria-pressed={i === index}
                 className={styles.column}
                 onClick={() => select(i)}
               >
+                <span className="sr-only">
+                  {time}，{label}
+                </span>
                 {group.map((a, position) => {
                   const count = valueOf(a, paired);
                   const missing = count == null;
@@ -153,7 +155,7 @@ export function RoundChart({ scene, rounds, index, select }: ChartProps) {
           })}
         </div>
       </div>
-      <aside aria-live="polite" className="rounded-xl bg-muted/75 p-4 sm:p-5">
+      <aside aria-live="polite" className="rounded-xl bg-muted/50 p-4 sm:p-5">
         <div className="flex items-center gap-2 text-base font-bold">
           <Icon
             aria-hidden

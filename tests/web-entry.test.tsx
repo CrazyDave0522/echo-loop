@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import RootLayout, { metadata } from "@/app/layout";
 import Home from "@/app/page";
 
@@ -21,5 +21,27 @@ test("首页显示中英文名称和产品说明", () => {
   expect(
     screen.getByRole("heading", { level: 1, name: "回响 Echo Loop" }),
   ).toBeVisible();
-  expect(screen.getByText("读懂每次反馈，让下一条内容更有方向。")).toBeVisible();
+  expect(
+    screen.getByText("读懂每次反馈，让下一条内容更有方向。"),
+  ).toBeVisible();
+});
+
+test("首页只在开发模式提供两个本地演示入口", () => {
+  try {
+    vi.stubEnv("NODE_ENV", "development");
+    const { rerender } = render(<Home />);
+    expect(
+      screen.getByRole("link", { name: "查看本周选题演示" }),
+    ).toHaveAttribute("href", "/demo/topics");
+    expect(
+      screen.getByRole("link", { name: "查看本地助手演示" }),
+    ).toHaveAttribute("href", "/demo/monitoring");
+    vi.stubEnv("NODE_ENV", "production");
+    rerender(<Home />);
+    expect(
+      screen.queryByRole("navigation", { name: "本地演示" }),
+    ).not.toBeInTheDocument();
+  } finally {
+    vi.unstubAllEnvs();
+  }
 });
