@@ -8,7 +8,7 @@
   margin-inline: auto;
 }
 
-.page :is(button, summary, a, input, select):focus-visible {
+.page :is(button, summary, a, input, select, textarea):focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 2px;
 }
