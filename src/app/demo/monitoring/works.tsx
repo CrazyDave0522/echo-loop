@@ -10,7 +10,7 @@ import {
 } from "@/lib/monitoring-demo/monitor.mts";
 import styles from "./report.module.css";
 
-function History({
+export function ObservationHistory({
   work,
   platform,
 }: {
@@ -175,7 +175,7 @@ export function Works({
                 className="col-start-4 row-start-1 text-muted-foreground group-open:rotate-180 md:col-start-5"
               />
             </summary>
-            <History work={work} platform={platform} />
+            <ObservationHistory work={work} platform={platform} />
           </details>
         );
       })}

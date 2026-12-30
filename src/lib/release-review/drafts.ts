@@ -86,6 +86,7 @@ function reviewGallery(draft: GalleryDraft): Report {
       summary,
       findings: [
         {
+          check: "recipe-location",
           kind: "verify",
           title: "缺少配方内页",
           evidence: "只拿到了封面，正文也未列出每杯用量。无法核对数字和单位。",
@@ -97,6 +98,7 @@ function reviewGallery(draft: GalleryDraft): Report {
     summary,
     findings: [
       {
+        check: "recipe-location",
         kind: "note",
         title: `用量在第 ${index + 1} 张图`,
         evidence: `第 ${index + 1} 张写着“${recipe.text}”。正文只引导读者往后翻，没有列出用量。`,

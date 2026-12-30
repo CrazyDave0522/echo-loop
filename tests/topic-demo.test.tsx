@@ -24,6 +24,18 @@ function firstTopic() {
   return list().getAllByRole("listitem")[0];
 }
 
+test("只有冰拿铁样例引导查看送评样片", () => {
+  render(<Planner />);
+  expect(screen.getByRole("link", { name: "查看发布前评估" })).toHaveAttribute(
+    "href",
+    "/demo/review",
+  );
+  select("手冲咖啡");
+  expect(
+    screen.queryByRole("link", { name: "查看发布前评估" }),
+  ).not.toBeInTheDocument();
+});
+
 test("按问题换题，不能把替代题当作原方案继续展示", () => {
   render(<Planner />);
   expect(screen.getByText("模拟数据")).toBeVisible();

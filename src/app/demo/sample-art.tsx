@@ -83,6 +83,18 @@ function Illustration({ source }: { source: Material }) {
     case "halves":
     case "thirds":
       return <Lesson />;
+    case "speed":
+      return (
+        <>
+          <rect width="120" height="100" fill="#ffddd1" />
+          <g stroke="#824630" strokeLinecap="round">
+            <path d="M33 0v33" strokeWidth="8" />
+            <path d="M86 0v33" strokeWidth="3" />
+          </g>
+          <Glass x={33} y={60} mixed />
+          <Glass x={86} y={60} />
+        </>
+      );
     case "pair":
       return (
         <>

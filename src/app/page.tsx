@@ -13,7 +13,7 @@ export default function Home() {
       {process.env.NODE_ENV === "development" && (
         <nav
           aria-label="本地演示"
-          className="mx-auto mt-6 grid gap-3 text-sm font-medium *:rounded-lg *:px-4 *:py-2.5 sm:grid-cols-3"
+          className="mx-auto mt-6 grid gap-3 text-sm font-medium *:rounded-lg *:px-4 *:py-2.5 sm:grid-cols-2 lg:grid-cols-4"
         >
           <Link
             href="/demo/topics"
@@ -29,6 +29,9 @@ export default function Home() {
             className="border bg-card hover:bg-muted"
           >
             查看本地助手演示
+          </Link>
+          <Link href="/demo/recap" className="border bg-card hover:bg-muted">
+            查看发布后复盘演示
           </Link>
         </nav>
       )}

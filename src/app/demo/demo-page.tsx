@@ -1,8 +1,30 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { AudioLines } from "lucide-react";
+import { ArrowRight, AudioLines } from "lucide-react";
 import { cn } from "@/lib/utils";
 import styles from "./demo.module.css";
+
+export function DemoStep({
+  href,
+  label,
+  children,
+}: {
+  href: string;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+      <span className="text-muted-foreground">{children}</span>
+      <Link
+        href={href}
+        className="inline-flex min-h-9 items-center gap-1 font-semibold text-signal hover:underline"
+      >
+        {label} <ArrowRight aria-hidden size={16} />
+      </Link>
+    </div>
+  );
+}
 
 type DemoPageProps<T extends string> = {
   title: string;
