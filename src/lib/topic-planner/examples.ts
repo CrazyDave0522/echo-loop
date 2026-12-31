@@ -2,6 +2,7 @@ export const materials = {
   pair: "两杯成品对照图",
   recipe: "单杯配方卡",
   pour: "倒奶到分层的连续镜头",
+  speed: "快倒和慢倒的对照镜头",
   sizes: "选杯尺寸卡",
   cover: "配方卡（换封面）",
   temperature: "水温选择卡",

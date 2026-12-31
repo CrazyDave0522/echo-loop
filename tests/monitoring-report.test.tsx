@@ -12,6 +12,20 @@ function select(name: string | RegExp) {
   fireEvent.click(screen.getByRole("button", { name }));
 }
 
+test("错时双发只把所选轮次交给复盘，离线补查没有这个入口", () => {
+  render(<Report frames={frames} isPreview />);
+  const link = () => screen.getByRole("link", { name: "复盘这一轮" });
+  expect(link()).toHaveAttribute("href", "/demo/recap?round=9");
+  select("上一轮");
+  expect(link()).toHaveAttribute("href", "/demo/recap?round=8");
+  select(/^周二 14:00/);
+  expect(link()).toHaveAttribute("href", "/demo/recap?round=7");
+  select("离线补查");
+  expect(
+    screen.queryByRole("link", { name: "复盘这一轮" }),
+  ).not.toBeInTheDocument();
+});
+
 test("预览标注来源，切换轮次时分开显示收到的旧值和最新统计", () => {
   render(<Report frames={frames} isPreview />);
   expect(screen.getByRole("status")).toHaveTextContent("示例预览");
@@ -38,6 +52,10 @@ test("本地进度只展示已完成的轮次，刷新后可查看补查记录�
     <Report frames={frames.slice(0, 5)} isPreview={false} />,
   );
   expect(screen.getByRole("status")).toHaveTextContent("本地进度 5 / 10");
+  expect(screen.getByRole("link", { name: "复盘这一轮" })).toHaveAttribute(
+    "href",
+    "/demo/recap?round=5",
+  );
   expect(screen.queryByText(/示例预览/)).not.toBeInTheDocument();
   select("离线补查");
   expect(

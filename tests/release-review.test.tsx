@@ -27,6 +27,19 @@ function time(which: "开始" | "结束", value: string) {
   );
 }
 
+test("只有视频样例引导查看错时双发，不传送修改后的草稿", () => {
+  render(<Review />);
+  time("结束", "7");
+  expect(screen.getByRole("link", { name: "查看作品监测" })).toHaveAttribute(
+    "href",
+    "/demo/monitoring",
+  );
+  click("图文");
+  expect(
+    screen.queryByRole("link", { name: "查看作品监测" }),
+  ).not.toBeInTheDocument();
+});
+
 test("只在主动提交后评估，改动后原版只留在历史，重查新时段和配色", () => {
   render(<Review />);
   expect(screen.getByText("模拟数据")).toBeVisible();

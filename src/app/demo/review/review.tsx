@@ -9,7 +9,7 @@ import {
   type Scene,
 } from "@/lib/release-review/drafts";
 import type { Report } from "@/lib/release-review/report";
-import { DemoPage } from "../demo-page";
+import { DemoPage, DemoStep } from "../demo-page";
 import demo from "../demo.module.css";
 import { Editor } from "./editor";
 import { BeforeReview, Findings, History } from "./results";
@@ -156,6 +156,13 @@ export default function Review() {
           <History reports={history} />
         </div>
       </div>
+      {scene === "video" && (
+        <div className="mt-5">
+          <DemoStep href="/demo/monitoring" label="查看作品监测">
+            继续回放原样片的错时双发。这里的修改不会发布或传给监测助手。
+          </DemoStep>
+        </div>
+      )}
     </DemoPage>
   );
 }

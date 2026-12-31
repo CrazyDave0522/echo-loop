@@ -17,7 +17,7 @@ import {
 } from "@/lib/monitoring-demo/scenarios.mts";
 import { RoundChart } from "./round-chart";
 import { Works } from "./works";
-import { DemoPage } from "../demo-page";
+import { DemoPage, DemoStep } from "../demo-page";
 import styles from "../demo.module.css";
 
 const scenes = {
@@ -184,6 +184,16 @@ export function Report({
           index={index}
           select={setSelected}
         />
+        {scene === "paired" && (
+          <div className="border-t px-4 py-3 sm:px-6">
+            <DemoStep
+              href={`/demo/recap?round=${index + 1}`}
+              label="复盘这一轮"
+            >
+              用当前轮次的双发样例核对选题和发布前建议。
+            </DemoStep>
+          </div>
+        )}
       </section>
       <Works key={scene} accounts={current[scene]} time={current.time} />
     </DemoPage>

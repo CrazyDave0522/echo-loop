@@ -129,7 +129,7 @@ export function firstDay(work: Work) {
 }
 
 export function clock(time: number) {
-  const day = time < 24 * hour ? "周一" : "周二";
+  const day = "周" + "一二三四五六日"[Math.floor(time / (24 * hour)) % 7];
   const hours = Math.floor(time / hour) % 24;
   const minutes = Math.floor(time / 60) % 60;
   return (

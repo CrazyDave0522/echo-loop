@@ -169,7 +169,11 @@ export function TopicList({
             </span>
           </p>
         )}
-        {standby && <p>本周三题已齐，「{standby}」留作备选。</p>}
+        {standby && (
+          <p>
+            清单已有 {topics.length} 题，「{standby}」留作备选。
+          </p>
+        )}
         {variant && <p>两个版本都回答「{variant.name}」，只计一条。</p>}
         {event && (
           <p>

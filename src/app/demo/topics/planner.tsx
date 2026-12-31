@@ -18,7 +18,7 @@ import {
   type Platform,
 } from "@/lib/topic-planner/examples";
 import { selectTopics, type Calendar } from "@/lib/topic-planner/plan";
-import { DemoPage } from "../demo-page";
+import { DemoPage, DemoStep } from "../demo-page";
 import demo from "../demo.module.css";
 import { TopicList } from "./topic-list";
 import styles from "./planner.module.css";
@@ -217,6 +217,13 @@ export default function Planner() {
           onPlatform={(platform) => update({ platform })}
         />
       </div>
+      {scene === "latte" && (
+        <div className="mt-5">
+          <DemoStep href="/demo/review" label="查看发布前评估">
+            下一步用两杯拿铁的固定样片检查字幕，不带入本页调整。
+          </DemoStep>
+        </div>
+      )}
     </DemoPage>
   );
 }

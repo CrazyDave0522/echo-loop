@@ -74,8 +74,14 @@ function compareTime(caption: Interval): Finding {
   const length = seconds(speech.end - speech.start);
   const evidence = `配方口播在 ${timeLabel(speech)}，字幕在 ${timeLabel(caption)}。`;
   if (!gaps.length)
-    return { kind: "note", title: "字幕已覆盖整段配方口播", evidence };
+    return {
+      check: "caption-coverage",
+      kind: "note",
+      title: "字幕已覆盖整段配方口播",
+      evidence,
+    };
   return {
+    check: "caption-coverage",
     kind: "change",
     title: frames
       ? `${length} 秒口播中，字幕只覆盖了 ${covered} 秒`
